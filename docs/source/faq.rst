@@ -190,6 +190,23 @@ The camera needs external carriers enabled on the UNO Q. That is a one-time
 setup, described in :ref:`enable_external_carriers`. Cameras are also not
 hot-swappable: disconnect the USB-C cable before you plug one in.
 
+.. _camera_bright_spots:
+
+The picture has a few fixed bright dots
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Camera sensors always ship with a few defective pixels, and camera drivers
+normally hide them with **DPC** (defect pixel correction). The UNO Q camera
+driver does not implement DPC yet, so a handful of bright or noisy dots can
+appear at **fixed positions** in the frame.
+
+* This is a known limitation of the current driver, **not a faulty camera** —
+  no replacement is needed.
+* Photos, video recording and the course experiments all work normally.
+* It is easiest to see in dim scenes, where the exposure time is longer.
+
+We will mention it in the release notes if a future driver adds DPC.
+
 .. _enable_external_carriers:
 
 Enable External Carriers (one-time setup)
