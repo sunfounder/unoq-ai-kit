@@ -35,6 +35,8 @@ With both servos centred, fit the horns and put the two parts together — the *
 #. Attach the **camera** to the tilt bracket and connect its FPC cable to the AVIO Carrier — see :doc:`/avio_carrier`.
 #. Plug the pan servo into **D9** and the tilt servo into **D10** on the Robot Shield.
 
-.. An assembly video for the board stack will be added here.
+.. raw:: html
+    
+    <iframe width="600" height="400" src="https://www.youtube.com/embed/zfEBnASAYC8?si=M5O_gyasCEaMQEWl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Once the kit is assembled, start the first lesson: :doc:`/basic/basic`.

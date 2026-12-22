@@ -253,4 +253,4 @@ Congratulations! You've built a working alarm system — your most practical pro
 * How to combine timing delays into rhythmic patterns for more expressive output
 * How a tilt switch reports its state through digital input
 
-You now know how to read digital sensors, control digital actuators, and link them with decision logic. In the next lesson, you'll move beyond digital on/off signals and enter the world of **analog** input — a photoresistor that measures light and drives a 4-level LED bar graph.
+You now know how to read digital sensors, control digital actuators, and link them with decision logic. In the next lesson, you'll move beyond digital on/off signals and enter the world of **analog** input — a phototransistor that measures light and drives a 4-level LED bar graph.

@@ -46,7 +46,7 @@ This project uses no external libraries — the sketch only uses the built-in Ar
 
 **Wiring Diagram**
 
-Connect the left button to D7 and the right button to D6 — both use ``INPUT_PULLUP``, so do not add external pull-up or pull-down resistors — and the passive buzzer to D5; it has no polarity, so either pin can go to GND, while the built-in LED matrix needs no wiring.
+Connect the left button to D8 and the right button to D7 — both use ``INPUT_PULLUP``, so do not add external pull-up or pull-down resistors — and the passive buzzer to D4 (``tone()`` drives any digital pin, including non-PWM D4); it has no polarity, so either pin can go to GND, while the built-in LED matrix needs no wiring.
 
 .. image:: /img/wiring/wiring_buzzer_button.png
    :width: 500
@@ -87,9 +87,11 @@ Now that you've played the game, let's look at the sketch file.
    #include <Arduino_LED_Matrix.h>
    #include "matrix_patterns.h"
 
-   const int LEFT_BUTTON_PIN = 7;
-   const int RIGHT_BUTTON_PIN = 6;
-   const int BUZZER_PIN = 5;
+   // D2/D3/D5/D6 are motor driver inputs — do not read them as buttons
+   const int LEFT_BUTTON_PIN = 8;
+   const int RIGHT_BUTTON_PIN = 7;
+   // D4 has no PWM output, but tone() drives any GPIO in software
+   const int BUZZER_PIN = 4;
 
    const int CORRECT_TONE = 1200;
    const int WRONG_TONE = 350;
@@ -432,7 +434,7 @@ Try changing the game parameters and observe how the feel changes:
      - Faster start — less time to prepare after upload
    * - Reduce the 500ms victory pause (120+380)
      - Faster rounds — the next arrow appears sooner
-   * - Add a third button to D4
+   * - Add a third button to D9
      - Three possible arrows — harder to react correctly
    * - Track and display score via Serial
      - Count correct answers before the first wrong one
@@ -466,7 +468,7 @@ Send the correct-streak count to the Serial Monitor. Reset it to zero on a wrong
 **Buttons don't respond — game ignores presses**
 
 * **Cause:** The buttons are wired incorrectly, or ``INPUT_PULLUP`` is not set.
-* **Solution:** Check that the left button connects between D7 and GND, and the right button between D6 and GND. Verify ``pinMode(LEFT_BUTTON_PIN, INPUT_PULLUP)`` (D7) and ``pinMode(RIGHT_BUTTON_PIN, INPUT_PULLUP)`` (D6) are called in ``setup()``.
+* **Solution:** Check that the left button connects between D8 and GND, and the right button between D7 and GND. Verify ``pinMode(LEFT_BUTTON_PIN, INPUT_PULLUP)`` (D8) and ``pinMode(RIGHT_BUTTON_PIN, INPUT_PULLUP)`` (D7) are called in ``setup()``. Do not move the buttons to D2/D3/D5/D6 — those are motor driver pins and always read LOW.
 
 **Game registers multiple presses from a single click**
 
@@ -476,7 +478,7 @@ Send the correct-streak count to the Serial Monitor. Reset it to zero on a wrong
 **Buzzer doesn't sound on correct or wrong answer**
 
 * **Cause:** The buzzer pin is not connected, or the ``tone()`` function is using the wrong pin.
-* **Solution:** Verify the passive buzzer is connected to D5 and both leads are firmly in the breadboard. Check that ``BUZZER_PIN`` is set to 5 in the code. Try a simple ``tone(5, 1000, 500)`` in ``setup()`` to test the buzzer independently.
+* **Solution:** Verify the passive buzzer is connected to D4 and both leads are firmly in the breadboard. Check that ``BUZZER_PIN`` is set to 4 in the code. Try a simple ``tone(4, 1000, 500)`` in ``setup()`` to test the buzzer independently.
 
 **LED matrix shows garbled or no pattern**
 

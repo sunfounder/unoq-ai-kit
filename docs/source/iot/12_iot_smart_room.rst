@@ -35,20 +35,20 @@ In this lesson, you will learn to:
      - |list_dht11|
      - |list_pir|
      - |list_rgb_led|
-   * - 1 * :ref:`cpn_photoresistor`
+   * - 1 * :ref:`cpn_phototransistor`
      - 1 * :ref:`cpn_breadboard`
      - Several :ref:`cpn_wires`
      - -
-   * - |list_photoresistor|
+   * - |list_phototransistor|
      - |list_breadboard|
      - |list_wire|
      - -
    * - 3 * :ref:`cpn_resistor` (220Ω)
-     - 1 * :ref:`cpn_resistor` (10kΩ)
+     - 1 * :ref:`cpn_resistor` (5.1kΩ)
      - 1 * USB Cable
      - -
    * - |list_220ohm|
-     - |list_10kohm|
+     - |list_5_1ohm|
      - |list_usb_cable|
      - -
 
@@ -83,10 +83,10 @@ This project uses the following Bricks and sketch libraries:
 **Wiring Diagram**
 
 - Motor **IN1** → **D2**, Motor **IN2** → **D3**
-- PIR **OUT** → **D4**, DHT11 **DATA** → **D5**
-- RGB LED **R/G/B** → **D8/D7/D6**, each through a 220Ω resistor
+- PIR **OUT** → **D4**, DHT11 **DATA** → **D8**
+- RGB LED **R/G/B** → **D7/D6/D5**, each through a 220Ω resistor
 - Pan servo → **D9**, Tilt servo → **D10**
-- Photoresistor between **3.3V** and **A0**, with a 10kΩ fixed resistor from A0 to GND
+- Phototransistor collector (short leg) → **3.3V**, emitter (long leg) → **A0**, with a 5.1kΩ fixed resistor from A0 to GND
 
 .. image:: /img/wiring/wiring_smart_room.png
    :width: 600
@@ -122,7 +122,7 @@ This project uses the following Bricks and sketch libraries:
        participant S as Sketch (sketch.ino)
 
        loop every 1 s
-           S->>S: read DHT11, PIR, photoresistor
+           S->>S: read DHT11, PIR, phototransistor
            S-->>P: Bridge.notify("environment_update")
            P-->>B: room_state (temp, humidity, motion, light)
        end
@@ -143,7 +143,7 @@ This project uses the following Bricks and sketch libraries:
 
 **Sketch (sketch.ino)** — runs on the STM32 MCU
 
-* The sketch owns the sensors and actuators: it reads the DHT11, PIR, and photoresistor, and drives the fan, RGB LED, and servos with ``analogWrite()`` and the ``Arduino_HardwareServo`` library.
+* The sketch owns the sensors and actuators: it reads the DHT11, PIR, and phototransistor, and drives the fan, RGB LED, and servos with ``analogWrite()`` and the ``Arduino_HardwareServo`` library.
 * ``setSystemRunning()`` is a global stop — when the system is off, the fan stops, the RGB LED turns off, and both servos return to the 90° center. The app leaves the system running; the Challenge below uses it.
 * The fan runs at 30% power: ``analogWrite(MOTOR_IN1_PIN, FAN_PWM)`` where ``FAN_PWM = 255 * 30 / 100``.
 * Ten Bridge RPCs are registered (``set_fan_enabled``, ``set_rgb_color``, ``set_system_running``, the five servo presets, and ``pan_step`` / ``tilt_step`` for the arrow pad), and one ``Bridge.notify()`` stream pushes the sensor readings to Python.

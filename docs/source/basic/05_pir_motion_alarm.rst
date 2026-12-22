@@ -5,7 +5,7 @@
 05 PIR Motion Alarm
 ===================
 
-You've used buttons, tilt switches, and photoresistors to detect physical states. Now you'll use a sensor that can detect **people** — the PIR (Passive Infrared) motion sensor. When it spots movement, a passive buzzer sounds a two-tone warning siren — just like the motion-activated lights and security systems in everyday life.
+You've used buttons, tilt switches, and phototransistors to detect physical states. Now you'll use a sensor that can detect **people** — the PIR (Passive Infrared) motion sensor. When it spots movement, a passive buzzer sounds a two-tone warning siren — just like the motion-activated lights and security systems in everyday life.
 
 In this lesson, you will learn to:
 
@@ -46,7 +46,7 @@ This project uses no external libraries — the sketch only uses the built-in Ar
 
 **Wiring Diagram**
 
-Connect the PIR sensor's three pins — **VCC → 5V**, **GND → GND**, **OUT → D4** — and the passive buzzer to **D5**.
+Connect the PIR sensor's three pins — **VCC → 3.3V**, **GND → GND**, **OUT → D4** — and the passive buzzer to **D5**.
 
 .. image:: /img/wiring/wiring_pc_buzzer_pir.png
    :width: 600

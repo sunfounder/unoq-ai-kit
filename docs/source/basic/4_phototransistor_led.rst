@@ -2,14 +2,14 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-04 Photoresistor Night Light
-============================
+04 Phototransistor Night Light
+===============================
 
-In the first three lessons, every signal was either ON or OFF — button pressed or not, tilt detected or not, LED lit or dark. Now you'll enter the world of **analog** signals, where values can vary smoothly across a continuous range. A **photoresistor** (light-dependent resistor) changes its resistance with light, producing a voltage that the UNO Q can measure. The brighter the light, the more LEDs turn on — like a visual light meter. This is your first **analog sensor**.
+In the first three lessons, every signal was either ON or OFF — button pressed or not, tilt detected or not, LED lit or dark. Now you'll enter the world of **analog** signals, where values can vary smoothly across a continuous range. A **phototransistor** is a light-sensitive transistor: the brighter the light, the more current it conducts, producing a voltage that the UNO Q can measure. The more light, the more LEDs turn on — like a visual light meter. This is your first **analog sensor**.
 
 In this lesson, you will learn to:
 
-* Read a photoresistor as an analog light sensor
+* Read a phototransistor as an analog light sensor
 * Use **arrays** to manage multiple pins with clean, compact code
 * Use ``for`` loops to repeat actions across a group of components
 * Build a 4-level LED bar graph that responds to ambient light
@@ -24,21 +24,21 @@ In this lesson, you will learn to:
    :header-rows: 0
 
    * - 1 * :ref:`Pan Tilt Kit <pan_tilt_kit>`
-     - 1 * :ref:`cpn_photoresistor`
+     - 1 * :ref:`cpn_phototransistor`
      - 4 * :ref:`cpn_led`
      - 4 * :ref:`cpn_resistor` (220Ω)
    * - |list_pan_tilt|
-     - |list_photoresistor|
+     - |list_phototransistor|
      - |list_red_led|
      - |list_220ohm|
    * - 1 * :ref:`cpn_breadboard`
      - Several :ref:`cpn_wires`
      - 1 * USB Cable
-     - 1 * :ref:`cpn_resistor` (10kΩ)
+     - 1 * :ref:`cpn_resistor` (5.1kΩ)
    * - |list_breadboard|
      - |list_wire|
      - |list_usb_cable|
-     - |list_10kohm|
+     - |list_5_1ohm|
 
 **Software Requirements**
 
@@ -46,9 +46,9 @@ This project uses no external libraries — the sketch only uses the built-in Ar
 
 **Wiring Diagram**
 
-Connect the photoresistor between **3.3V** and **A0** — it has no polarity, so either leg works — and the **10kΩ fixed resistor** (bands **Brown → Black → Orange**) between **A0** and **GND**; the two resistors form a voltage divider that turns light into a readable voltage. The four LEDs go to **D4, D5, D6, D7**, each with its **own** 220Ω resistor (bands **Red → Red → Brown → Gold**) and a shared GND rail: the long leg (anode) goes through its resistor to the digital pin, the short leg (cathode) to GND. Never connect multiple LEDs to a single resistor — they share current unevenly and may burn out.
+Connect the **phototransistor** with its **short leg (collector) to 3.3V** and its **long leg (emitter) to A0**, and the **5.1kΩ fixed resistor** (bands **Green → Brown → Black → Brown → Brown**) between **A0** and **GND**; together they form a voltage divider that turns light into a readable voltage. The four LEDs go to **D4, D5, D6, D7**, each with its **own** 220Ω resistor (bands **Red → Red → Brown → Gold**) and a shared GND rail: the long leg (anode) goes through its resistor to the digital pin, the short leg (cathode) to GND. Never connect multiple LEDs to a single resistor — they share current unevenly and may burn out.
 
-.. image:: /img/wiring/wiring_photoresistor_led.png
+.. image:: /img/wiring/wiring_phototransistor_led.png
    :width: 500
    :align: center
 
@@ -59,7 +59,7 @@ Connect the photoresistor between **3.3V** and **A0** — it has no polarity, so
 
 All code for this course is provided as ``.zip`` files that you can import directly into App Lab.
 
-#. Download :download:`04 Photoresistor Night Light.zip <https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/04.Photoresistor.Night.Light.zip>`.
+#. Download :download:`04 Phototransistor Night Light.zip <https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/04.Phototransistor.Night.Light.zip>`.
 #. In App Lab, go to **Apps** → **Create new app** → **Import App** → **Import from Computer**, and open the package you downloaded.
 #. With the app open, click the **Run** button (▶) in the top-right corner.
 
@@ -67,7 +67,7 @@ All code for this course is provided as ``.zip`` files that you can import direc
       :width: 500
 
 
-#. Wait a few seconds for the upload to finish, then try shining a flashlight on the photoresistor — all 4 LEDs should light up. Cover it with your hand — the LEDs should dim. Open the Serial Monitor (📊) to see the live light readings.
+#. Wait a few seconds for the upload to finish, then try shining a flashlight on the phototransistor — all 4 LEDs should light up. Cover it with your hand — the LEDs should dim. Open the Serial Monitor (📊) to see the live light readings.
 
 #. Switch to the **Serial Monitor** window to view the current output.
 
@@ -85,7 +85,7 @@ Now that you've seen the circuit respond to light, let's look at the sketch file
     * A 4-level LED bar graph that responds to ambient light.
     */
 
-   const int lightPin = A0;               // Photoresistor on analog pin A0
+   const int lightPin = A0;               // Phototransistor on analog pin A0
    const int ledPins[] = {4, 5, 6, 7};   // LEDs on digital pins D4–D7
 
    void setup() {
@@ -130,7 +130,7 @@ This lesson introduces two powerful programming tools — arrays and ``for`` loo
        Print startup message
 
    loop() → runs over and over forever:
-       Read photoresistor on A0 (0–1023)
+       Read phototransistor on A0 (0–1023)
        Map light value to 4 levels (1–4)
        For each LED (0 to 3):
            If its position < level → ON
@@ -244,13 +244,13 @@ A real night light should turn **off** during the day and only activate at night
 
 **Only 1 LED lights up, or no LEDs in a dim room**
 
-* **Cause:** This is expected behavior — with the photoresistor connected to 3.3V, bright light produces a higher ``analogRead()`` value and lights more LEDs. In a dark room, the reading is low and fewer LEDs turn on.
-* **Solution:** Shine a flashlight directly on the photoresistor — all 4 LEDs should light up. If you want the opposite behavior (dark → more LEDs, like a real night light), swap the photoresistor and fixed resistor: connect the photoresistor between A0 and GND, and the fixed resistor between 3.3V and A0.
+* **Cause:** This is expected behavior — with the phototransistor's short leg connected to 3.3V and its long leg to A0, bright light produces a higher ``analogRead()`` value and lights more LEDs. In a dark room, the reading is low and fewer LEDs turn on.
+* **Solution:** Shine a flashlight directly on the phototransistor — all 4 LEDs should light up. If you want the opposite behavior (dark → more LEDs, like a real night light), change the ``map()`` direction as in the Experiment section — no rewiring is needed.
 
 **All 4 LEDs stay on all the time**
 
-* **Cause:** The photoresistor circuit has a short or the wrong resistor is installed, always reading maximum value.
-* **Solution:** Check that the fixed resistor from A0 to GND is installed (usually 10kΩ — Brown-Black-Orange). Without it, A0 floats near 3.3V and always reads high. Also check for loose jumper wires.
+* **Cause:** The phototransistor circuit has a short or the wrong resistor is installed, always reading maximum value.
+* **Solution:** Check that the fixed resistor from A0 to GND is installed (5.1kΩ — Green-Brown-Black-Brown-Brown). Without it, A0 floats toward 3.3V and always reads high. Also check the phototransistor's orientation — short leg (collector) to 3.3V, long leg (emitter) to A0 — and check for loose jumper wires.
 
 **Some LEDs never turn on**
 
@@ -262,7 +262,7 @@ A real night light should turn **off** during the day and only activate at night
 
 Congratulations! Your circuit now senses the world on its own — no knobs, no buttons, just automatic response to light. In this lesson, you learned:
 
-* How a photoresistor changes resistance with light, and how to read it with ``analogRead()``
+* How a phototransistor turns light into a voltage, and how to read it with ``analogRead()``
 * How **arrays** store multiple related values in a single, elegant variable
 * How ``for`` loops repeat code across every element of an array — write once, run many times
 * How the **ternary operator** (``? :``) makes simple decisions compact

@@ -19,6 +19,7 @@ projects it appears in. The material lists inside the lessons link to these page
    Joystick <_shared/component/cpn_joystick_module>
    LED <_shared/component/cpn_led>
    Photoresistor <_shared/component/cpn_photoresistor>
+   Phototransistor <_shared/component/cpn_phototransistor>
    PIR Motion Sensor <_shared/component/cpn_pir_module>
    Potentiometer <_shared/component/cpn_potentiometer>
    Resistor <_shared/component/cpn_resistor>

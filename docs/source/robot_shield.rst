@@ -87,6 +87,15 @@ The digital / PWM header carries the UNO Q pins at 5V and is best used for outpu
 * **D0–D13** — digital IO (D0 = RX, D1 = TX). ``analogWrite()`` PWM works on every one of them except **D4**; the documented PWM pins are **D3, D5, D6, D9, D10, and D11**.
 * **20 (SDA) and 21 (SCL)** — I²C data and clock.
 
+.. note::
+
+   **D2/D3 (Motor 0) and D5/D6 (Motor 1) are wired to the H-bridge driver inputs.**
+   The driver holds those pins LOW even when the pin is set to ``INPUT_PULLUP``, so
+   a button or sensor wired to one of them never reads HIGH. Use them as outputs
+   only — for buttons and sensors, use **D4**, **D7–D13**, or **A0–A3**.
+   D4 has no hardware PWM, so ``analogWrite()`` only switches it on or off,
+   but ``tone()`` works on any digital pin.
+
 The analog / sensor header runs at 3.3V and is the right place to connect sensors.
 
 * **A0–A3** — analog sensor inputs.

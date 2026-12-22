@@ -892,7 +892,7 @@ One-sentence description of what the project does.
 ## Libraries Used
 
 - **LibraryName** library
-(Only if the project uses external libraries — RobotShield, DHT, etc.)
+(Only if the project uses external libraries — Arduino_HardwareServo, DHT sensor library, etc.)
 
 ## Hardware
 
@@ -1018,7 +1018,6 @@ example starts much faster.
 
 | Brick | Description |
 |-------|-------------|
-| `robot_shield` | Access to Robot Shield hardware (I2C, GPIO, audio, PWM) |
 | `sunfounder_stt` | Local speech-to-text (Whisper model) |
 | `sunfounder_tts` | Local text-to-speech (EdgeTTS) |
 
@@ -1026,7 +1025,6 @@ example starts much faster.
 
 | Library | Used by Brick |
 |---------|--------------|
-| RobotShield | `robot_shield` |
 | SunFounder_STT | `sunfounder_stt` |
 | SunFounder_TTS | `sunfounder_tts` |
 

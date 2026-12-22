@@ -145,7 +145,7 @@ The servo is your first **positional actuator** — instead of setting a speed, 
 
    - ``myservo.attach(9)`` must be called in ``setup()`` before any ``write()`` calls
    - This tells the Arduino_HardwareServo library which pin to drive — it starts sending the servo's PWM control signal on D9
-   - No I2C bus or RobotShield initialization is needed — the Arduino_HardwareServo library drives the pin directly
+   - No extra bus initialization is needed — the Arduino_HardwareServo library drives the pin directly
 
    .. code-block:: arduino
 

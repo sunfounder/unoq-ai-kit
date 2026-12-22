@@ -14,9 +14,9 @@ A single on/off button is useful. But what if you want to pick any color? In thi
 In this lesson, you will learn to:
 
 * Send multiple numeric values (0–255) from browser to sketch via Python
-* Control three PWM channels with the Robot Shield's ``Pwm`` class
+* Control three PWM channels with ``analogWrite()``
 * Convert colors between the web's HSV model and the hardware's RGB channels
-* Map web-standard 0–255 values to the Robot Shield's 0–1000 PWM range
+* Send web-standard 0–255 values straight to the PWM channels
 
 1. Build the Circuit
 --------------------
@@ -46,15 +46,11 @@ In this lesson, you will learn to:
 
 **Software Requirements**
 
-This project uses the following Bricks and sketch libraries:
+This project uses the following Bricks:
 
 * Bricks (declared in ``app.yaml``):
 
   * ``web_ui`` — serves the Web UI and pushes live colour updates to the browser
-
-* Libraries (declared in ``sketch.yaml``):
-
-  * ``RobotShield`` (1.0.4) — access to the Robot Shield's GPIO, PWM, and I2C hardware
 
 .. note::
 
@@ -104,7 +100,7 @@ A color wheel is a circle of hues — the browser turns your selection into R/G/
 
     * ``sketch/``
 
-      * ``sketch.ino`` — RobotShield PWM control
+      * ``sketch.ino`` — PWM control
 
     * ``app.yaml`` — App metadata (name, icon, bricks used)
 
@@ -118,17 +114,17 @@ A color wheel is a circle of hues — the browser turns your selection into R/G/
        B->>B: wheel drag → HSV → {r, g, b} (0–255)
        B->>P: socket.emit('set_rgb_color', {r, g, b})
        P->>S: Bridge.call("set_rgb_color", r, g, b)
-       S->>S: map 0–255 → 0–1000, setPulse on D8/D7/D6
+       S->>S: analogWrite() on D8/D7/D6 with 0–255
        P-->>B: rgb_status_update
        B->>B: update preview circle
 
 Here's what each component does:
 
 **Sketch (sketch.ino)** — runs on the STM32 MCU
-  * Creates three ``Pwm`` objects: ``red(8)``, ``green(7)``, ``blue(6)`` — red on **D8**, green on **D7**, blue on **D6**
-  * Initializes I2C (``I2cBus::i2c().begin()``) and sets each channel to 1000 Hz
+  * Sets D8, D7, and D6 as outputs with ``pinMode()`` — red on **D8**, green on **D7**, blue on **D6**
+  * ``analogWrite(pin, value)`` sets each PWM channel's duty cycle from 0 to 255
   * ``Bridge.provide("set_rgb_color", set_rgb_color)`` registers the function Python calls
-  * ``set_rgb_color()`` maps web-standard 0–255 values to the Robot Shield's 0–1000 pulse range with ``map(r, 0, 255, 0, 1000)``
+  * ``set_rgb_color()`` writes the web-standard 0–255 values straight to ``analogWrite()``
 
 **Python (main.py)** — runs on the Linux MPU
   * Keeps the current color in a ``rgb_color`` dictionary
@@ -174,8 +170,8 @@ Add a "Fade" button in the HTML. In ``app.js``, animate between two colors over 
 
 **The LED stays dark or only one color works**
 
-* **Cause:** A channel is not initialized, or the I2C bus is not started.
-* **Solution:** Verify ``I2cBus::i2c().begin()`` is called in ``setup()`` before the PWM channels, and that each ``Pwm`` object called ``begin()`` and ``setEnable(true)``. The Robot Shield's PWM channels communicate over I2C — without it, nothing reaches the LED.
+* **Cause:** A channel is not configured as an output, or the LED's common cathode is not connected to GND.
+* **Solution:** Check that ``pinMode(redPin, OUTPUT)``, ``pinMode(greenPin, OUTPUT)``, and ``pinMode(bluePin, OUTPUT)`` run in ``setup()``, and that the longest pin (common cathode) goes to GND.
 
 **Preview updates but LED doesn't change**
 
@@ -193,8 +189,8 @@ Add a "Fade" button in the HTML. In ``app.js``, animate between two colors over 
 You've built a real-time web color mixer! In this lesson, you learned:
 
 * How to pass multiple numeric parameters through ``Bridge.call()``
-* How to drive three Robot Shield PWM channels with the ``Pwm`` class
+* How to drive three PWM channels with ``analogWrite()``
 * How the browser converts HSV (color wheel) into RGB (LED channels)
-* How to map web-standard 0–255 values to the Robot Shield's 0–1000 PWM range
+* How to send web-standard 0–255 values straight to the PWM channels
 
 In the next lesson, you'll reverse the data flow — a sensor on your desk will stream its readings to a live dashboard in your browser.

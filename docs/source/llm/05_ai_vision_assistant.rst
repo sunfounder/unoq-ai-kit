@@ -146,7 +146,7 @@ Here is what each piece does:
   * ``temperature=0.3`` keeps the wording steady and ``max_tokens=160`` keeps the answer short — which also keeps the spoken version short
 
 **Text-to-Speech (behind the ``sunfounder_tts`` brick)** — runs on the board
-  * ``EdgeTTS()`` with ``set_voice("en-US-JennyNeural")`` and ``set_volume(50)`` prepares the voice
+  * ``EdgeTTS()`` with ``set_voice("en-US-JennyNeural")`` and ``set_volume(84)`` prepares the voice
   * ``tts.say(answer)`` speaks the finished sentence while the page shows **Speaking...**
 
 **Browser (HTML/JS)** — runs in your browser

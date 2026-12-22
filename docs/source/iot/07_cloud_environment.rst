@@ -7,9 +7,9 @@
 
 In the previous lesson, commands flowed **from** the cloud **to** your device. Now you'll reverse the flow — uploading temperature and humidity data **from** your UNO Q **up to** Arduino Cloud, where you can view it as live gauges. You'll also add a cloud switch that controls an LED on your desk from anywhere in the world. This is the core pattern of IoT: devices report, cloud stores and visualizes.
 
-.. image:: img/4_cloud_dashboards.png
-   :width: 600
-   :align: center
+   .. image:: img/4_cloud_result.png
+      :width: 90%
+      :align: center
 
 In this lesson, you will learn to:
 
@@ -57,13 +57,6 @@ This project uses the following Bricks and sketch libraries:
   * ``DHT sensor library`` (1.4.6) — reads the DHT11 temperature and humidity sensor
   * ``Adafruit Unified Sensor`` (1.1.15) — the sensor abstraction the DHT library is built on
 
-.. note::
-
-   We recommend clicking **Download** to save the generated **Device ID** and **Secret Key**, as you will need them later when configuring the Arduino Cloud Brick.
-
-   .. image:: img/3_cloud_device_id.png
-      :width: 90%
-
 **Wiring Diagram**
 
 Connect the DHT11: VCC to 3.3V, DATA to pin D4, GND to GND. Connect the LED with its anode (long leg) through a 220Ω resistor to pin D5, and its cathode (short leg) to GND.
@@ -75,27 +68,40 @@ Connect the DHT11: VCC to 3.3V, DATA to pin D4, GND to GND. Connect the LED with
 2. Setup
 --------
 
-**1. Create a Device**
+**1. Connecting the Board to Arduino Cloud**
 
-#. Navigate to the  |link_arduino_cloud|  page and log in or create an account.
+#. In Arduino App Lab, go to Settings and find the Arduino Cloud section, then click on "Connect device".
 
-#. Go to the  |link_cloud_devices|  page and create a device.
-
-   .. image:: img/3_cloud_new_device.png
+   .. image:: img/03_cloud_connect_device.png
       :width: 90%
 
-#. Select **Arduino UNO Q** under **Manual Setup**.
+#. Sign in with your Arduino account if requested, select the Cloud space where you want to add the board, and click on "Connect device". 
 
-   .. image:: img/3_cloud_device_q.png
+   .. image:: img/03_cloud_continue.png
       :width: 90%
 
-#. Follow the on-screen instructions, enter a **Device Name**, then click **Continue**.
+   .. image:: img/03_cloud_open_lab.png
+      :width: 90%
+
+   .. image:: img/03_cloud_connect_my_space.png
+      :width: 90%
+#. Wait until the status shows "Connected".
+
+   .. image:: img/03_cloud_connected.png
+      :width: 90%
+
+.. note::
+
+   If you skip this step, launching the App will show a "Provisioning required" dialog: clicking on "Connect device" brings you to the same setup flow.
+
 **2. Create a Thing**
 
-#. Go to the  |link_cloud_things|  page and create a new thing. Name it "Environment Monitor".
+#. Go to the  |link_cloud_things|  page and create a new thing.
 
    .. image:: img/3_cloud_new_thing.png
       :width: 90%
+
+#. Click the arrow next to the Thing name and select **Rename**, then name it "Environment Monitor".
 
 #. Inside the thing, create a new **Floating Point Number** variable and name it "temperature".
 
@@ -110,7 +116,7 @@ Connect the DHT11: VCC to 3.3V, DATA to pin D4, GND to GND. Connect the LED with
    .. image:: img/4_cloud_humidity_led.png
       :width: 90%
 
-#. Associate the device you created with this thing:
+#. Associate the UNO Q connected in step 1 with this thing:
 
    * Inside the thing, select **Associated Device**.
 
@@ -120,16 +126,18 @@ Connect the DHT11: VCC to 3.3V, DATA to pin D4, GND to GND. Connect the LED with
 
      .. image:: img/4_cloud_thing_choose.png
 
-   * Select the device you created and click **CONFIRM**
+   * Select your UNO Q and click **CONFIRM DEVICE**
 
-     .. image:: img/4_cloud_thing_device.png
+     .. image:: img/3_cloud_thing_device.png
 
 **3. Create a Dashboard**
 
-#. Navigate to the  |link_cloud_dashboards|  page and create a dashboard named "Environment Dashboard".
+#. Navigate to the  |link_cloud_dashboards|  page and create a new dashboard.
 
    .. image:: img/3_cloud_dashboard_new.png
       :width: 90%
+
+#. Click the arrow next to the dashboard name and select **Rename**, then name it "Environment Dashboard".
 
 #. Inside the dashboard, click on **Edit**.
 
@@ -165,15 +173,6 @@ Connect the DHT11: VCC to 3.3V, DATA to pin D4, GND to GND. Connect the LED with
 
 #. Download :download:`07 Arduino Cloud Environment Monitor.zip <https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/07.Arduino.Cloud.Environment.Monitor.zip>`.
 #. In App Lab, go to **Apps** → **Create new app** → **Import App** → **Import from Computer**, and open the package you downloaded.
-#. Click on the "Arduino Cloud" Brick, then click the "Brick Configuration" button.
-
-   .. image:: img/03_cloud_brick_configure.png
-      :width: 90%
-
-#. Enter the **Device ID** and **Secret Key** you saved when creating the device.
-
-   .. image:: img/3_cloud_brick_secret_id.png
-
 #. Click the **Run** button (▶). Open the cloud dashboard — you'll see live temperature and humidity readings updating every 5 seconds. Flip the LED switch to turn the LED on or off remotely.
 
    .. image:: img/4_cloud_result.png
@@ -251,7 +250,7 @@ In ``update_environment_cloud``, check if temperature exceeds 30°C. If so, set 
 **Dashboard shows stale or no data**
 
 * **Cause:** ``Bridge.notify()`` isn't reaching Python, or Wi-Fi is disconnected.
-* **Solution:** Open the Serial Monitor — the sketch prints readings every 5 seconds. If readings appear but the dashboard doesn't update, check the cloud connection credentials.
+* **Solution:** Open the Serial Monitor — the sketch prints readings every 5 seconds. If readings appear but the dashboard doesn't update, check the Arduino Cloud connection in App Lab under **Settings** → **Arduino Cloud**.
 
 **Sensor reads always return "error"**
 

@@ -5,7 +5,7 @@
 03 AI Environment Advisor
 =========================
 
-So far the board has always answered the same question: *what is the number right now?* A slider value, a temperature, a light reading — your code measured it and your page printed it. This project adds the missing half. The DHT11 and the photoresistor you have already used take the measurement, and a **large language model** reads those three numbers as a description of a room, decides whether the room is comfortable, warm, humid, dark, or something in between, and writes a short sentence of practical advice next to it.
+So far the board has always answered the same question: *what is the number right now?* A slider value, a temperature, a light reading — your code measured it and your page printed it. This project adds the missing half. The DHT11 and the phototransistor you have already used take the measurement, and a **large language model** reads those three numbers as a description of a room, decides whether the room is comfortable, warm, humid, dark, or something in between, and writes a short sentence of practical advice next to it.
 
 .. image:: img/environment_advisor.png
    :width: 600
@@ -30,13 +30,13 @@ In this lesson, you will learn to:
 
    * - 1 * :ref:`Pan Tilt Kit <pan_tilt_kit>`
      - 1 * :ref:`cpn_humiture_sensor` (DHT11)
-     - 1 * :ref:`cpn_photoresistor`
-     - 1 * :ref:`cpn_resistor` (10kΩ)
+     - 1 * :ref:`cpn_phototransistor`
+     - 1 * :ref:`cpn_resistor` (5.1kΩ)
      - 1 * USB-C Cable
    * - |list_pan_tilt|
      - |list_dht11|
-     - |list_photoresistor|
-     - |list_10kohm|
+     - |list_phototransistor|
+     - |list_5_1ohm|
      - |list_usb_cable|
    * - Several :ref:`cpn_wires`
      -
@@ -44,6 +44,7 @@ In this lesson, you will learn to:
      -
      -
    * - |list_wire|
+     -
      -
      -
      -
@@ -68,7 +69,7 @@ The Bridge library that lets the sketch and Python talk to each other is part of
 
 **Wiring Diagram**
 
-Connect the **DHT11** with **DATA** to **D4**, **VCC** to **5V**, and **GND** to **GND**. Wire the **photoresistor** from **3.3V** to **A0**, with a **10kΩ** resistor from **A0** to **GND** — the divider must not run from 5V, because A0 tolerates about 3.6 V at most.
+Connect the **DHT11** with **DATA** to **D4**, **VCC** to **3.3V**, and **GND** to **GND**. Wire the **phototransistor** with its **short leg (collector) to 3.3V** and its **long leg (emitter) to A0**, with a **5.1kΩ** resistor from **A0** to **GND** — keep the divider on 3.3V, because A0 tolerates about 3.6 V at most.
 
 .. image:: /img/wiring/wiring_dht11_photoresistor.png
    :width: 500
@@ -111,7 +112,7 @@ An App Lab project is a folder of files. Here is what is inside this one:
 
   * ``sketch/``
 
-    * ``sketch.ino`` — the DHT11 and photoresistor code, the two-second timer, and the Bridge notifications
+    * ``sketch.ino`` — the DHT11 and phototransistor code, the two-second timer, and the Bridge notifications
     * ``sketch.yaml`` — sketch configuration and the two libraries it needs
 
   * ``assets/``
@@ -181,9 +182,9 @@ The model only ever sees the snapshot you send it, so the fastest way to underst
 
    * - What you do
      - What the advice becomes
-   * - Cover the photoresistor with your hand and wait for the light card to drop under 25
+   * - Cover the phototransistor with your hand and wait for the light card to drop under 25
      - The light card reads **Dark** and the model's status is likely **Dark**, with a suggestion about turning on a lamp or opening the curtains
-   * - Shine a phone torch at the photoresistor until the card passes 80
+   * - Shine a phone torch at the phototransistor until the card passes 80
      - The card reads **Very Bright** and the status is likely **Bright**, with a suggestion about glare, shade, or saving energy
    * - Breathe warm air onto the DHT11 for a few seconds
      - The temperature climbs and the humidity jumps, and **Humid** becomes a likely status, with advice about ventilation
@@ -191,7 +192,7 @@ The model only ever sees the snapshot you send it, so the fastest way to underst
      - The temperature falls and the status moves towards **Cold**, with advice about heating or a warmer layer
    * - Leave the room alone and press Analyze twice, a minute apart
      - The numbers barely move, so you often get the same status twice — proof that the model is answering the snapshot, not inventing a new opinion each time
-   * - Cover the photoresistor and warm the DHT11 at the same time
+   * - Cover the phototransistor and warm the DHT11 at the same time
      - The readings pull in different directions, and **Mixed** — the status the code also uses when a reply cannot be read — is a likely answer
 
 4. Troubleshooting
@@ -204,8 +205,8 @@ The model only ever sees the snapshot you send it, so the fastest way to underst
 
 **The light percentage moves the opposite way to the real room**
 
-* **Cause:** The percentage is calculated from the raw voltage on **A0**, and the photoresistor and the 10kΩ resistor form a voltage divider — which of the two sits towards 3.3V decides whether more light means a larger or a smaller reading.
-* **Solution:** Shine a light at the module and watch the card.
+* **Cause:** The percentage is calculated from the raw voltage on **A0**, and the phototransistor and the 5.1kΩ resistor form a voltage divider. If the phototransistor is inserted backwards (or the resistor is in the wrong place), the reading moves the wrong way.
+* **Solution:** Check the phototransistor's legs — short leg (collector) to 3.3V, long leg (emitter) to A0 — and the 5.1kΩ resistor from A0 to GND. Then shine a light at the sensor and watch the card — brighter light should raise the percentage.
 
 **The panel says "Analysis unavailable" instead of an answer**
 

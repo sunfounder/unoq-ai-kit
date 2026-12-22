@@ -23,7 +23,7 @@ By the end of this module, you will be able to:
    1_hello_led
    2_button_led
    3_tilt_alarm
-   4_photoresistor_led
+   4_phototransistor_led
    05_pir_motion_alarm
    06_color_mixer
    07_motor_speed_controller

@@ -165,7 +165,7 @@ The chime is two ``tone()`` calls. Try different note pairs:
 
 **Challenge: Skip Photos at Night**
 
-Currently every press saves a photo. Add a photoresistor on A0 and modify the Python app: if the light level is below a threshold, skip the snapshot and send a "dark" flag to the browser instead. The visitor list should show the event without a photo.
+Currently every press saves a photo. Add a phototransistor on A0 and modify the Python app: if the light level is below a threshold, skip the snapshot and send a "dark" flag to the browser instead. The visitor list should show the event without a photo.
 
 4. Troubleshooting
 ------------------

@@ -132,13 +132,13 @@ Try the full workflow several times and watch the status:
 
 **Change the Playback Volume**
 
-In ``main.py``, change the speaker volume:
+The speaker volume is set in ``main.py`` to 84:
 
 .. code-block:: python
 
-   tts.set_volume(80)   # louder playback
+   tts.set_volume(84)
 
-Run again — the recording plays louder.
+Try a different value — 30 for quieter playback, 100 for the loudest — and run the app again.
 
 **Challenge: Show the Recording Duration**
 

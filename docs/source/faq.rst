@@ -121,7 +121,7 @@ You can install or update the missing library. Follow the two steps below.
 
    .. image:: img/faq_add_lib_c.png
 
-#. Search for the library named in the error message — for example, ``RobotShield``.
+#. Search for the library named in the error message — for example, ``Arduino_HardwareServo``.
 
    .. image:: img/faq_install_lib_c.png
 
@@ -454,10 +454,11 @@ Where do I enter an API key, and how do I change it?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Lessons that use a cloud AI model ask for the key the first time you click
-**Run**. App Lab stores it, so you only enter it again if it changes. Cloud
-platforms such as Arduino Cloud and Blynk also give you a **Device ID** and a
-**Secret Key** — save them when they are generated, because the lesson needs
-them later.
+**Run**. App Lab stores it, so you only enter it again if it changes. For
+Arduino Cloud, connect the board in App Lab under **Settings** → **Arduino
+Cloud** → **Connect device** — there is no Device ID or Secret Key to copy.
+Other platforms such as Blynk may still give you a **Device ID** and a
+**Secret Key** — save them when they are generated.
 
 .. _llm_other_models:
 

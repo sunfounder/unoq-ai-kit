@@ -5,7 +5,7 @@
 09 Variable Pitch Melody
 ========================
 
-Earlier, you used a photoresistor to read light levels — your first analog sensor. Now you'll use a **potentiometer** to control a passive buzzer — not just a single tone, but a repeating four-note melody. Turn the knob one way and the entire melody shifts higher; turn it the other way and it drops lower. The musical intervals stay intact — the tune is recognizable at any pitch.
+Earlier, you used a phototransistor to read light levels — your first analog sensor. Now you'll use a **potentiometer** to control a passive buzzer — not just a single tone, but a repeating four-note melody. Turn the knob one way and the entire melody shifts higher; turn it the other way and it drops lower. The musical intervals stay intact — the tune is recognizable at any pitch.
 
 In this lesson, you will learn to:
 

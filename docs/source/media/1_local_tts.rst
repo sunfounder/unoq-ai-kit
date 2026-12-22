@@ -54,12 +54,12 @@ This project uses the following App Lab Brick:
 
    EdgeTTS()                → create the TTS engine
    tts.set_voice(...)      → choose a voice character
-   tts.set_volume(50)      → set the speaker volume (default 50)
+   tts.set_volume(84)      → set the speaker volume
    tts.say(text)           → convert text to speech and play
 
 * ``EdgeTTS`` is a text-to-speech engine that runs locally — it downloads voice models on first use but does not need the internet to play.
 * ``set_voice("en-US-JennyNeural")`` chooses an American English female voice. You can change this to ``en-US-GuyNeural`` (male) or other voices.
-* ``set_volume(50)`` sets the speaker volume from 0 to 100. The default is 50 — a comfortable range is 30 to 100.
+* ``set_volume(84)`` sets the speaker volume from 0 to 100. The default is 50 — a comfortable range is 30 to 100.
 * ``App.run(user_loop=loop)`` keeps the Python app alive after the speech finishes.
 
 3. Experiment

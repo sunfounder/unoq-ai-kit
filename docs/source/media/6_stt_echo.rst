@@ -100,7 +100,7 @@ Connect the push button between D4 and GND — no external resistor is needed, t
 
 **Change the Echo Volume**
 
-``tts.set_volume(50)`` controls how loud the echo plays:
+``tts.set_volume(84)`` controls how loud the echo plays:
 
 .. list-table::
    :header-rows: 1

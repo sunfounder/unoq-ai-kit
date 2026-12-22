@@ -63,7 +63,7 @@ The sketch declares no libraries of its own in ``sketch.yaml``. The two headers 
 
 **Wiring Diagram**
 
-The PIR module's **OUT** pin goes to **D4**, the DHT11's **DATA** pin to **D5**, and the RGB LED's three anodes go to **D8** (red), **D7** (green), and **D6** (blue), each through its own **220Ω** resistor, with the longest leg — the **common cathode** — to **GND**. Never connect a colour channel straight to a pin without its resistor; the LED can burn out.
+The PIR module's **OUT** pin goes to **D4**, the DHT11's **DATA** pin goes to **D8** (with **VCC** to **3.3V** and **GND** to **GND**), and the RGB LED's three anodes go to **D7** (red), **D6** (green), and **D5** (blue), each through its own **220Ω** resistor, with the longest leg — the **common cathode** — to **GND**. Never connect a colour channel straight to a pin without its resistor; the LED can burn out.
 
 .. image:: /img/wiring/wiring_context_room.png
    :width: 600
@@ -146,7 +146,7 @@ The data path, from one sentence to a room that has changed colour:
        L-->>P: one JSON object with scene, red, green, blue, brightness, reply
        P->>P: parse_scene() - five numbers and a colour name
        P->>S: Bridge.call("set_rgb_scene", "100,45,10,25")
-       S->>S: analogWrite() on D6, D7 and D8
+       S->>S: analogWrite() on D7, D6 and D5
        P-->>B: socket "assistant_status" - scene, values, reply
        P->>P: tts.say(reply)
        B->>P: socket.emit("set_rgb_color", {r, g, b, brightness})
@@ -156,7 +156,7 @@ Here is what each piece does:
 
 **Sketch (sketch.ino)** — runs on the STM32 MCU
   * ``setup()`` starts the DHT11, sets the three light pins as outputs, switches the light off with ``setRgbPercent(0, 0, 0, 0)``, and publishes three functions with ``Bridge.provide()``
-  * ``setRgbPercent(red, green, blue, brightness)`` is the only place a pin is written: it scales brightness into a 0–100 percentage and calls ``analogWrite()`` on **D6**, **D7**, and **D8**
+  * ``setRgbPercent(red, green, blue, brightness)`` is the only place a pin is written: it scales brightness into a 0–100 percentage and calls ``analogWrite()`` on **D7**, **D6**, and **D5**
 
 **Python (main.py)** — runs on the Linux MPU
   * ``Camera(fps=10)`` is the camera setup, and ``camera_loop()`` flips each frame, compresses it to JPEG, and parks it in a shared ``current_frame`` so the page can stream it without blocking anything else
@@ -230,7 +230,7 @@ Work down the list with the room in the same state each time. The temperature an
 **Temperature and humidity stay on "Unavailable"**
 
 * **Cause:** The DHT11 is not answering.
-* **Solution:** Check the three legs of the sensor against the wiring diagram — data to **D5**, power and ground the right way round — then stop the app and press **Run** again.
+* **Solution:** Check the three legs of the sensor against the wiring diagram — data to **D8**, VCC to **3.3V**, and GND to **GND** — then stop the app and press **Run** again.
 
 5. Summary
 ----------

@@ -238,6 +238,7 @@ rst_epilog += """
 .. |list_button| image:: /img/list_cpn/list_button.png 
 .. |list_thermistor| image:: /img/list_cpn/list_thermistor.png 
 .. |list_photoresistor| image:: /img/list_cpn/list_photoresistor.png 
+.. |list_phototransistor| image:: /img/list_cpn/list_phototransistor.png 
 .. |list_potentiometer| image:: /img/list_cpn/list_potentiometer.png 
 .. |list_7segment| image:: /img/list_cpn/list_7segment.png 
 .. |list_74hc595| image:: /img/list_cpn/list_74hc595.png 

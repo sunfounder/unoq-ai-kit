@@ -5,7 +5,7 @@
 11 Temperature & Humidity Monitor
 =================================
 
-So far you've worked with simple sensors — buttons, tilt switches, photoresistors, and ultrasonic modules. Now you'll use your first **digital sensor module**: the DHT11, which measures both **temperature** and **humidity** and communicates readings digitally over a single data pin. The sensor does the hard work of converting physical conditions into numbers — you just call a function and get the answer. This is also your first lesson using an **external library** to talk to a sensor.
+So far you've worked with simple sensors — buttons, tilt switches, phototransistors, and ultrasonic modules. Now you'll use your first **digital sensor module**: the DHT11, which measures both **temperature** and **humidity** and communicates readings digitally over a single data pin. The sensor does the hard work of converting physical conditions into numbers — you just call a function and get the answer. This is also your first lesson using an **external library** to talk to a sensor.
 
 In this lesson, you will learn to:
 

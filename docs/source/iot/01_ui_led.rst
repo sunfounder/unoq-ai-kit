@@ -46,15 +46,11 @@ In this lesson, you will learn to:
 
 **Software Requirements**
 
-This project uses the following Bricks and sketch libraries:
+This project uses the following Bricks:
 
 * Bricks (declared in ``app.yaml``):
 
   * ``web_ui`` — serves the Web UI and pushes live LED updates to the browser
-
-* Libraries (declared in ``sketch.yaml``):
-
-  * ``RobotShield`` (1.0.4) — access to the Robot Shield's GPIO, PWM, and I2C hardware
 
 **Wiring Diagram**
 

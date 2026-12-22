@@ -167,7 +167,7 @@ Here is what each piece does:
   * Python side: ``Bridge.call("quiz_feedback", code)`` invokes it with one integer
 
 **Speaker (sunfounder_tts)** — runs on the board
-  * ``EdgeTTS()`` with ``set_voice("en-US-JennyNeural")`` and ``set_volume(50)`` prepares the voice, and ``tts.say(...)`` speaks a finished sentence
+  * ``EdgeTTS()`` with ``set_voice("en-US-JennyNeural")`` and ``set_volume(84)`` prepares the voice, and ``tts.say(...)`` speaks a finished sentence
   * The question is read with its three choices in order, so a player watching the LED still hears the whole round; the explanation is spoken after the verdict
 
 **Browser (HTML/JS)** — runs in your browser

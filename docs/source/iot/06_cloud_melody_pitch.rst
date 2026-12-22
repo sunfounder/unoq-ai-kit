@@ -7,7 +7,7 @@
 
 So far, your web controls worked over a local connection — your browser and UNO Q were on the same network. Now you'll use **Arduino Cloud** to control your hardware from **anywhere with internet access**. A cloud slider lets you raise or lower the pitch of a repeating four-note melody (C4 → E4 → G4 → C5) — move the slider on your phone and the melody shifts in real time.
 
-   .. image:: img/3_cloud_dashboard_slider.png
+   .. image:: img/3_dashboard_run.png
       :width: 90%
 
 In this lesson, you will learn to:
@@ -37,22 +37,11 @@ In this lesson, you will learn to:
 
 **Software Requirements**
 
-This project uses the following Bricks and sketch libraries:
+This project uses the following Bricks:
 
 * Bricks (declared in ``app.yaml``):
 
   * ``arduino_cloud`` — connects the app to Arduino Cloud and exposes the ``pitch`` variable
-
-* Libraries (declared in ``sketch.yaml``):
-
-  * ``RobotShield`` (1.0.3) — access to the Robot Shield's GPIO, PWM, and I2C hardware
-
-.. note::
-
-   We recommend clicking **Download** to save the generated **Device ID** and **Secret Key**, as you will need them later when configuring the Arduino Cloud Brick.
-
-   .. image:: img/3_cloud_device_id.png
-      :width: 90%
 
 **Wiring Diagram**
 
@@ -65,26 +54,43 @@ Connect the passive buzzer between **D5** and **GND** — the sketch drives it w
 2. Setup
 --------
 
-**1. Create a Device**
+**1. Connecting the Board to Arduino Cloud**
 
-#. Navigate to the |link_arduino_cloud| page and log in or create an account.
+#. In Arduino App Lab, go to Settings and find the Arduino Cloud section, then click on "Connect device". 
 
-#. Go to the |link_cloud_devices| page and create a device.
-
-   .. image:: img/3_cloud_new_device.png
+   .. image:: img/03_cloud_connect_device.png
       :width: 90%
 
-#. Select **Arduino UNO Q** under **Manual Setup**.
+#. Sign in with your Arduino account if requested, select the Cloud space where you want to add the board, and click on "Connect device". 
 
-   .. image:: img/3_cloud_device_q.png
+   .. image:: img/03_cloud_continue.png
       :width: 90%
 
-#. Follow the on-screen instructions, enter a **Device Name**, then click **Continue**.
-**2. Create a Thing**
+   .. image:: img/03_cloud_open_lab.png
+      :width: 90%
 
-#. Go to the |link_cloud_things| page and create a new thing. Name it "Buzzer Pitch Control".
+   .. image:: img/03_cloud_connect_my_space.png
+      :width: 90%
+#. Wait until the status shows "Connected".
+
+   .. image:: img/03_cloud_connected.png
+      :width: 90%
+      
+.. note::
+   
+   If you skip this step, launching the App will show a "Provisioning required" dialog: clicking on "Connect device" brings you to the same setup flow.
+
+
+**3. Create a Thing**
+
+#. Go to the |link_cloud_things| page and create a new thing.
 
    .. image:: img/3_cloud_new_thing.png
+      :width: 90%
+
+#. Click the arrow next to the Thing name and select **Rename**, then name it "Buzzer Pitch Control".
+
+   .. image:: img/03_cloud_things_name.png
       :width: 90%
 
 #. Inside the thing, create a new **Integer** variable and name it "pitch".
@@ -102,16 +108,22 @@ Connect the passive buzzer between **D5** and **GND** — the sketch drives it w
 
      .. image:: img/3_cloud_thing_choose.png
 
-   * Select the device you created and click **CONFIRM**
+   * Select your UNO Q and click **CONFIRM DEVICE**
 
      .. image:: img/3_cloud_thing_device.png
 
-**3. Create a Dashboard**
+**4. Create a Dashboard**
 
-#. Navigate to the |link_cloud_dashboards| page and create a dashboard named "Buzzer Control".
+#. Navigate to the |link_cloud_dashboards| page and create a new dashboard.
 
    .. image:: img/3_cloud_dashboard_new.png
       :width: 90%
+
+#. Click the arrow next to the dashboard name and select **Rename**, then name it "Buzzer Control".
+
+   .. image:: img/3_cloud_dashboard_name.png
+      :width: 90%
+
 
 #. Inside the dashboard, click on **Edit**.
 
@@ -133,19 +145,10 @@ Connect the passive buzzer between **D5** and **GND** — the sketch drives it w
 
 #. Download :download:`06 Arduino Cloud Melody Pitch.zip <https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/06.Arduino.Cloud.Melody.Pitch.zip>`.
 #. In App Lab, go to **Apps** → **Create new app** → **Import App** → **Import from Computer**, and open the package you downloaded.
-#. Click on the "Arduino Cloud" Brick, then click the "Brick Configuration" button.
-
-   .. image:: img/03_cloud_brick_configure.png
-      :width: 90%
-
-#. Enter the **Device ID** and **Secret Key** you saved when creating the device.
-
-   .. image:: img/3_cloud_brick_secret_id.png
-      :width: 90%
 
 #. Click the **Run** button (▶). The melody plays immediately at the default pitch. Open the cloud dashboard on your phone — move the slider and the melody pitch shifts in real time.
 
-   .. image:: img/4_cloud_result.png
+   .. image:: img/3_dashboard_run.png
       :width: 90%
 
 **How it Works**

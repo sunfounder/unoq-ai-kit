@@ -5,7 +5,7 @@
 03 Sensor Data Dashboard
 ========================
 
-So far, data flowed **from** the browser **to** your hardware — click a button, the LED obeys. Now you'll reverse the direction: a sensor reads the real world, and its data flows **from** the hardware **to** the browser as a live-updating dashboard. A photoresistor measures the light in your room, and a web page shows the current level plus a scrolling chart of the last 30 seconds — watch the curve react the moment you cover the sensor with your hand.
+So far, data flowed **from** the browser **to** your hardware — click a button, the LED obeys. Now you'll reverse the direction: a sensor reads the real world, and its data flows **from** the hardware **to** the browser as a live-updating dashboard. A phototransistor measures the light in your room, and a web page shows the current level plus a scrolling chart of the last 30 seconds — watch the curve react the moment you cover the sensor with your hand.
 
 .. image:: img/sensor_date_result.png
    :width: 600
@@ -28,12 +28,12 @@ In this lesson, you will learn to:
    :header-rows: 0
 
    * - 1 * :ref:`Pan Tilt Kit <pan_tilt_kit>`
-     - 1 * :ref:`cpn_photoresistor`
-     - 1 * :ref:`cpn_resistor` (10kΩ)
+     - 1 * :ref:`cpn_phototransistor`
+     - 1 * :ref:`cpn_resistor` (5.1kΩ)
      - Several :ref:`cpn_wires`
    * - |list_pan_tilt|
-     - |list_photoresistor|
-     - |list_10kohm|
+     - |list_phototransistor|
+     - |list_5_1ohm|
      - |list_wire|
    * - 1 * USB Cable
      -
@@ -54,7 +54,7 @@ This project uses the following Bricks:
 
 **Wiring Diagram**
 
-Connect the photoresistor between **3.3V** and **A0**, and the 10kΩ resistor between **A0** and **GND** — the two resistors form a voltage divider, and the UNO Q reads the divided voltage on A0.
+Connect the phototransistor with its short leg (collector) to **3.3V** and its long leg (emitter) to **A0**, and the 5.1kΩ resistor between **A0** and **GND** — together they form a voltage divider, and the UNO Q reads the divided voltage on A0.
 
 .. image:: /img/wiring/wiring_photo.png
    :width: 500
@@ -68,7 +68,7 @@ Connect the photoresistor between **3.3V** and **A0**, and the 10kΩ resistor be
 #. In App Lab, go to **Apps** → **Create new app** → **Import App** → **Import from Computer**, and open the package you downloaded.
 #. Click the **Run** button (▶). A **Web UI** tab opens showing the current light level, a level bar, and a trend chart.
 
-#. Cover the photoresistor with your hand — the percentage drops and the chart curves downward. Uncover it, or shine a flashlight on it — the curve climbs back up.
+#. Cover the phototransistor with your hand — the percentage drops and the chart curves downward. Uncover it, or shine a flashlight on it — the curve climbs back up.
 
 .. image:: img/sensor_date_result.png
    :width: 600
@@ -115,7 +115,7 @@ The data flows in one direction — hardware → Python → browser — but it n
 Here's what each component does:
 
 **Sketch (sketch.ino)** — runs on the STM32 MCU
-  * Reads the photoresistor on A0 every 200 ms with ``analogRead()``
+  * Reads the phototransistor on A0 every 200 ms with ``analogRead()``
   * Maps the raw 0–1023 value to a 0–100% light level with ``map()``
   * ``Bridge.notify("update_light_level", lightLevel)`` pushes each reading to Python — the reverse of ``Bridge.provide()``
 
@@ -154,7 +154,7 @@ The browser keeps the last 150 samples. In ``app.js``, change ``MAX_POINTS``:
 
 **Flip the Direction**
 
-Depending on your photoresistor circuit, brighter light may produce either a higher or lower reading. If your percentage goes **down** when you shine a flashlight on the sensor, reverse the mapping in ``sketch.ino``:
+Depending on how your phototransistor is inserted, brighter light may produce either a higher or lower reading. If your percentage goes **down** when you shine a flashlight on the sensor, check the phototransistor's orientation first (short leg to 3.3V, long leg to A0); you can also reverse the mapping in ``sketch.ino``:
 
 .. code-block:: cpp
 
@@ -166,7 +166,7 @@ Depending on your photoresistor circuit, brighter light may produce either a hig
 **The dashboard shows 0% or 100% and never changes**
 
 * **Cause:** The voltage divider is wired incorrectly, or the mapping direction is backwards.
-* **Solution:** Check the voltage divider: photoresistor between 3.3V and A0, 10kΩ resistor between A0 and GND. If the value is pinned at one extreme, try the reversed mapping described in the Experiment section — your circuit may output a higher voltage in the dark.
+* **Solution:** Check the voltage divider: phototransistor short leg (collector) to 3.3V, long leg (emitter) to A0, and the 5.1kΩ resistor between A0 and GND. If the value is pinned at one extreme, check the phototransistor's orientation — with this wiring, brighter light gives a higher reading.
 
 **The chart is empty on first load**
 
