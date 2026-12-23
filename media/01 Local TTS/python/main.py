@@ -5,7 +5,7 @@ from sunfounder_tts import EdgeTTS
 
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")
-tts.set_volume(50)
+tts.set_volume(84)
 
 print("Speaking...")
 tts.say("Hello! Welcome to Arduino App Lab.")

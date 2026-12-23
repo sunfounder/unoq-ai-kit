@@ -29,9 +29,9 @@ Connect the DHT11's VCC to 3.3V, DATA to D4, and GND to GND; connect the externa
 ## How to Use the Example
 
 1. Download [`07 Arduino Cloud Environment Monitor.zip`](https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/07.Arduino.Cloud.Environment.Monitor.zip).
-2. In App Lab, go to **Apps** → **Create New App** → **Import App** → **Import from Computer** and open the package you downloaded.
-3. Open the **Arduino Cloud** Brick, click **Brick Configuration**, and enter your `ARDUINO_DEVICE_ID` and `ARDUINO_SECRET`.
-4. In Arduino Cloud, create a Thing associated with your Device, with three variables: `temperature` and `humidity` (Floating Point Number, Read Only, On change) and `led` (Boolean, Read & Write, On change). Build a Dashboard with widgets linked to all three.
+2. In App Lab, go to **Settings** → **Arduino Cloud** → **Connect device**, sign in, choose your Cloud space, and wait for the status to show **Connected**.
+3. In Arduino Cloud, create a Thing and associate your UNO Q with it. Add three variables: `temperature` and `humidity` (Floating Point Number, Read Only, On change) and `led` (Boolean, Read & Write, On change). Build a Dashboard with widgets linked to all three.
+4. In App Lab, go to **Apps** → **Create New App** → **Import App** → **Import from Computer** and open the package you downloaded.
 5. Click **Run**.
 6. Open the Dashboard — temperature and humidity widgets update with each DHT11 reading, and the LED switch turns the external LED on or off.
 

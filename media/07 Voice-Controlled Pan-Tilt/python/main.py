@@ -47,7 +47,7 @@ print("Preparing the audio input and output...", flush=True)
 stt = STT(type="local_fast", language="en")
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")
-tts.set_volume(50)
+tts.set_volume(84)
 
 print("Voice-controlled pan-tilt is ready.", flush=True)
 print("Supported commands:", flush=True)

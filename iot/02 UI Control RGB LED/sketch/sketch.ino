@@ -3,34 +3,22 @@
 // SPDX-License-Identifier: MPL-2.0
 
 // Controls an RGB LED via RPC calls from the Python app.
-// Colors on RobotShield PWM outputs: red D8, green D7, blue D6.
+// Colors on PWM outputs: red D8, green D7, blue D6.
 //
 #include <Arduino_RouterBridge.h>
-#include "RobotShield.h"
 
-// RGB LED connected to RobotShield PWM channels
-Pwm red(8);    // Red   — D8
-Pwm green(7);  // Green — D7
-Pwm blue(6);   // Blue  — D6
+// RGB LED connected to PWM channels
+const int redPin = 8;    // Red   — D8
+const int greenPin = 7;  // Green — D7
+const int bluePin = 6;   // Blue  — D6
 
 void setup() {
     Monitor.begin();
 
-    // Initialize I2C bus for RobotShield
-    I2cBus::i2c().begin();
-
     // Set up PWM channels
-    red.begin();
-    green.begin();
-    blue.begin();
-
-    red.setFreq(1000);
-    green.setFreq(1000);
-    blue.setFreq(1000);
-
-    red.setEnable(true);
-    green.setEnable(true);
-    blue.setEnable(true);
+    pinMode(redPin, OUTPUT);
+    pinMode(greenPin, OUTPUT);
+    pinMode(bluePin, OUTPUT);
 
     // Initialize Bridge and register RPC
     Bridge.begin();
@@ -42,9 +30,9 @@ void loop() {
 }
 
 // Set RGB LED color
-// r, g, b: 0–255 (web standard), mapped to 0–1000 (RobotShield PWM)
+// r, g, b: 0–255 (web standard), written directly as PWM duty cycle
 void set_rgb_color(int r, int g, int b) {
-    red.setPulse(map(r, 0, 255, 0, 1000));
-    green.setPulse(map(g, 0, 255, 0, 1000));
-    blue.setPulse(map(b, 0, 255, 0, 1000));
+    analogWrite(redPin, r);
+    analogWrite(greenPin, g);
+    analogWrite(bluePin, b);
 }

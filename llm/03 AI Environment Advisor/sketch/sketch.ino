@@ -2,7 +2,7 @@
  * AI Environment Advisor
  *
  * DHT11 data  -> D4
- * Photoresistor signal -> A0
+ * Phototransistor signal -> A0
  *
  * The sketch reads the sensors every two seconds and notifies Python.
  */

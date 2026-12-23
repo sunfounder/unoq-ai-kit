@@ -19,7 +19,8 @@ This example uses the following Bricks:
 - Arduino UNO Q ×1
 - Robot Shield ×1
 - DHT11 temperature and humidity sensor ×1
-- Photoresistor ×1
+- Phototransistor ×1
+- 5.1kΩ resistor ×1
 - USB-C cable ×1
 - Jumper wires
 
@@ -28,11 +29,11 @@ This example uses the following Bricks:
 | Component | Robot Shield |
 |---|---|
 | DHT11 signal | D4 |
-| DHT11 VCC | 5V |
+| DHT11 VCC | 3.3V |
 | DHT11 GND | GND |
-| Photoresistor signal | A0 |
-| Photoresistor VCC | 5V |
-| Photoresistor GND | GND |
+| Phototransistor collector (short leg) | 3.3V |
+| Phototransistor emitter (long leg) | A0 |
+| 5.1kΩ resistor | A0 to GND |
 
 ![Wiring Diagram](assets/docs_assets/wiring_dht11_photoresistor.png)
 
@@ -48,7 +49,7 @@ This example uses the following Bricks:
 
 **How It Works**
 
-- DHT11 + Photoresistor
+- DHT11 + Phototransistor
 - → Arduino reads sensors every 2 seconds
 - → Bridge.notify()
 - Python stores the latest readings

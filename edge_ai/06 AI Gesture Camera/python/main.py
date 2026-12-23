@@ -102,7 +102,7 @@ def action_worker():
     try:
         tts = EdgeTTS()
         tts.set_voice("en-US-JennyNeural")
-        tts.set_volume(40)
+        tts.set_volume(84)
         print("[TTS] Ready.", flush=True)
     except Exception as error:
         tts = None

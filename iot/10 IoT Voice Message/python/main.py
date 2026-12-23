@@ -18,7 +18,7 @@ stt = STT(type="online", language="en")
 # TTS brick owns speaker output.  Here it plays an existing WAV file; no TTS
 # synthesis is needed for the recorded message.
 tts = EdgeTTS()
-tts.set_volume(50)
+tts.set_volume(84)
 
 recording = False
 has_recording = False

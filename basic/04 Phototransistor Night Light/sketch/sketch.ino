@@ -2,7 +2,7 @@
  * A 4-level LED bar graph that responds to ambient light.
  */
 
-const int lightPin = A0;               // Photoresistor on analog pin A0
+const int lightPin = A0;               // Phototransistor on analog pin A0
 const int ledPins[] = {4, 5, 6, 7};   // LEDs on digital pins D4–D7
 
 void setup() {

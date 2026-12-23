@@ -2,8 +2,5 @@ name: 07 Arduino Cloud Environment Monitor
 description: Upload temperature and humidity to Arduino Cloud and control an external LED remotely.
 ports: []
 bricks:
-  - arduino:arduino_cloud:
-      variables:
-        ARDUINO_DEVICE_ID: ""
-        ARDUINO_SECRET: ""
+  - arduino:arduino_cloud: {}
 icon: 🌤️

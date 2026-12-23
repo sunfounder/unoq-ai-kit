@@ -53,7 +53,7 @@ def configure_tts():
     for attempt in range(6):
         try:
             tts.set_voice("en-US-JennyNeural")
-            tts.set_volume(50)
+            tts.set_volume(84)
             return True
         except Exception as exc:
             print(f"Speaker not ready ({exc}); retrying...", flush=True)

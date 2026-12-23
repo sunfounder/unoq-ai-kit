@@ -22,7 +22,7 @@ TARGETS = ("mouse", "keyboard", "cell phone")
 CONFIDENCE_THRESHOLD = 0.60
 MISSING_FRAMES_TO_REARM = 10
 TTS_VOICE = "en-US-JennyNeural"
-TTS_VOLUME = 50
+TTS_VOLUME = 84
 
 SPEECH_TEXT = {
     "mouse": "Mouse detected",

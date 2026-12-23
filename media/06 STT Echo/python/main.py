@@ -23,7 +23,7 @@ AUDIO_OUTPUT_DIR = "/app/audio_output"
 
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")
-tts.set_volume(50)
+tts.set_volume(84)
 
 print("Preparing the audio input...", flush=True)
 stt = STT(type="local_fast", language="en")

@@ -12,9 +12,11 @@
 #include <Arduino_LED_Matrix.h>
 #include "matrix_patterns.h"
 
-const int LEFT_BUTTON_PIN = 7;
-const int RIGHT_BUTTON_PIN = 6;
-const int BUZZER_PIN = 5;
+// D2/D3/D5/D6 are motor driver inputs — do not read them as buttons
+const int LEFT_BUTTON_PIN = 8;
+const int RIGHT_BUTTON_PIN = 7;
+// D4 has no PWM output, but tone() drives any GPIO in software
+const int BUZZER_PIN = 4;
 
 const int CORRECT_TONE = 1200;
 const int WRONG_TONE = 350;

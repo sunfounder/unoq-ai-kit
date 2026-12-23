@@ -53,7 +53,7 @@ print("Camera ready.", flush=True)
 print("Initializing speaker...", flush=True)
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")
-tts.set_volume(50)
+tts.set_volume(84)
 print("Speaker ready.", flush=True)
 
 

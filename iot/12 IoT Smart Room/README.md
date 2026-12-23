@@ -27,8 +27,8 @@ This example uses the following Bricks:
 - PIR motion sensor ×1
 - RGB LED ×1
 - 220Ω resistors ×3
-- 10kΩ resistor ×1
-- Photoresistor ×1
+- 5.1kΩ resistor ×1
+- Phototransistor ×1
 - Breadboard ×1
 - Jumper wires
 - USB-C cable ×1
@@ -41,16 +41,16 @@ This example uses the following Bricks:
 | Motor IN1 | D2 |
 | Motor IN2 | D3 |
 | PIR | D4 |
-| DHT11 | D5 |
-| RGB LED R | D8 |
-| RGB LED G | D7 |
-| RGB LED B | D6 |
+| DHT11 | D8 |
+| RGB LED R | D7 |
+| RGB LED G | D6 |
+| RGB LED B | D5 |
 | Pan Servo | D9 |
 | Tilt Servo | D10 |
-| Photoresistor | A0 |
+| Phototransistor | A0 |
 | Camera | CSI |
 
-Each RGB channel goes through its own 220Ω resistor, and the photoresistor needs its 10kΩ resistor to GND. The ultrasonic sensor from the radar project is not used here.
+Each RGB channel goes through its own 220Ω resistor, and the phototransistor needs its 5.1kΩ resistor to GND (collector to 3.3V, emitter to A0). The ultrasonic sensor from the radar project is not used here.
 
 ![Wiring Diagram](assets/docs_assets/wiring_smart_room.png)
 
@@ -66,18 +66,18 @@ Each RGB channel goes through its own 220Ω resistor, and the photoresistor need
 
 **Flow**
 
-- Sketch (`sketch.ino`) — reads the DHT11, the photoresistor and the PIR sensor, drives the fan on D2/D3, the RGB LED on D8/D7/D6 and the pan-tilt servos, then reports with `Bridge.notify("environment_update", ...)`
+- Sketch (`sketch.ino`) — reads the DHT11, the phototransistor and the PIR sensor, drives the fan on D2/D3, the RGB LED on D7/D6/D5 and the pan-tilt servos, then reports with `Bridge.notify("environment_update", ...)`
 - Python (`main.py`) — mirrors that state in the browser with `ui.send_message("room_state", data)`, streams the camera frame, and reacts to the panel through `ui.on_message(...)` handlers such as `toggle_fan`, `set_fan_mode`, `set_rgb_color` and `pan_tilt_move`
 - Bridge — Python commands the hardware with `Bridge.call("set_fan_enabled", ...)`, `Bridge.call("set_rgb_color", r, g, b)`, `Bridge.call("set_system_running", ...)`, the `pan_left` / `pan_right` / `tilt_up` / `tilt_down` / `center` presets, and the `pan_step` / `tilt_step` nudges used by the arrow pad
 - Voice — `sunfounder_stt` recognizes the sentence, Python matches a keyword, and `sunfounder_tts` speaks the reply
 
 **The smart room systems**
 
-- **Environment** — the DHT11 measures temperature and humidity; a photoresistor on A0 measures ambient light.
+- **Environment** — the DHT11 measures temperature and humidity; a phototransistor on A0 measures ambient light.
 - **Ventilation** — the D2/D3 motor acts as a fan. AUTO mode turns it on at 28°C; MANUAL mode is driven from the Web UI.
 - **Security** — PIR motion detection plus the live CSI camera feed.
 - **Camera control** — the D9/D10 pan-tilt servos are aimed from the Web UI arrow pad or by voice.
-- **Smart lighting** — the RGB LED on D8/D7/D6 follows the colour wheel or a voice command.
+- **Smart lighting** — the RGB LED on D7/D6/D5 follows the colour wheel or a voice command.
 
 ## Camera Control
 

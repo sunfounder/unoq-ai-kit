@@ -19,7 +19,7 @@ This example uses the following Bricks:
 - Pan Tilt Kit ×1
 - Arduino UNO Q
 - camera on the AVIO Carrier
-- RobotShield speaker or another supported audio output
+- AVIO Carrier speaker
 
 ## Wiring
 

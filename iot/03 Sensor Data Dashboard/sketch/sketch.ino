@@ -1,6 +1,6 @@
 /*
  * 03 Sensor Data Dashboard
- * Photoresistor analog output -> A0
+ * Phototransistor analog output -> A0
  */
 
 #include <Arduino_RouterBridge.h>

@@ -1,5 +1,5 @@
 # Receives light levels from the sketch and streams them to the web UI.
-# Data flow: sketch (photoresistor, A0) -> Python (Bridge) -> browser (WebUI).
+# Data flow: sketch (phototransistor, A0) -> Python (Bridge) -> browser (WebUI).
 #
 from arduino.app_utils import App, Bridge
 from arduino.app_bricks.web_ui import WebUI

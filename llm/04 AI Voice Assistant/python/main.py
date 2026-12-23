@@ -65,7 +65,7 @@ llm = CloudLLM(
 
 tts = EdgeTTS()
 tts.set_voice(TTS_VOICE)
-tts.set_volume(50)
+tts.set_volume(84)
 
 
 # ---------------------------------------------------------------------------

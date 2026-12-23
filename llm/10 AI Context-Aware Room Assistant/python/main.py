@@ -41,7 +41,7 @@ stt_key = os.environ.get("OPENAI_API_KEY", "").strip() or os.environ.get("API_KE
 if stt_key: STT.API_KEY = stt_key
 llm = CloudLLM(model="openai:gpt-4o-mini", system_prompt=SYSTEM_PROMPT, temperature=0.5, max_tokens=180)
 llm.with_memory(max_messages=0)
-tts = EdgeTTS(); tts.set_voice("en-US-JennyNeural"); tts.set_volume(50)
+tts = EdgeTTS(); tts.set_voice("en-US-JennyNeural"); tts.set_volume(84)
 camera = Camera(fps=10)
 
 frame_lock, state_lock, bridge_lock = threading.Lock(), threading.Lock(), threading.Lock()

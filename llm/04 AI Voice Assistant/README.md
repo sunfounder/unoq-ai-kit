@@ -1,6 +1,6 @@
 # 04 AI Voice Assistant
 
-A minimal voice assistant example for Arduino App Lab and RobotShield.
+A minimal voice assistant example for Arduino App Lab and the AVIO Carrier.
 
 ![Result](assets/docs_assets/ai_voice_assistant.png)
 
@@ -41,7 +41,7 @@ No breadboard wiring is needed — everything is built into the AVIO Carrier.
 
 - Hold the web button
 - ↓
-- RobotShield microphone
+- AVIO Carrier microphone
 - ↓
 - OpenAI Whisper STT
 - ↓
@@ -51,7 +51,7 @@ No breadboard wiring is needed — everything is built into the AVIO Carrier.
 - ↓
 - AI reply
 - ↓
-- RobotShield speaker
+- AVIO Carrier speaker
 
 **Important implementation details**
 

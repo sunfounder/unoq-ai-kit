@@ -35,5 +35,5 @@ No breadboard wiring is needed — the microphone and speaker are built into the
 - **Play** → `tts.play_audio(AUDIO_FILE)` sends the saved clip to the speaker
 - **Pause / Play** → pause and resume the playback
 
-- The speaker volume is set with `tts.set_volume(50)` — change the value for louder or quieter playback.
+- The speaker volume is set with `tts.set_volume(84)` — change the value for louder or quieter playback.
 - No speech recognition runs in this lesson, so no local Whisper model is included.

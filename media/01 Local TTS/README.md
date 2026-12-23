@@ -32,7 +32,7 @@ No breadboard wiring is needed. The speaker is built into the AVIO Carrier — j
 
 - `EdgeTTS()` → creates the TTS engine
 - `tts.set_voice(...)` → chooses a voice
-- `tts.set_volume(50)` → sets the speaker volume (default 50)
+- `tts.set_volume(84)` → sets the speaker volume (the API default is 50)
 - `tts.say("Hello! ...")` → converts text to speech and plays
 
 - `EdgeTTS` is a text-to-speech engine that runs locally — no API key needed. It downloads voice models on first use.

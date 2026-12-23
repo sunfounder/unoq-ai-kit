@@ -15,8 +15,6 @@ Sweep a servo back and forth between 45° and 135° (±45° around the 90° cent
 
 Connect the servo to the Robot Shield's servo channel 0 (Arduino pin 9).
 
-Connect the servo to the Robot Shield's servo channel 0 (Arduino pin 9).
-
 
 
 ![Wiring Diagram](assets/docs_assets/wiring_servo.png)

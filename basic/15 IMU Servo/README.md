@@ -21,8 +21,6 @@ Control two servos (pan and tilt) by tilting the board — no joystick, no butto
 
 The IMU is connected to the UNO Q QWIIC connector (no wiring needed); connect the pan servo to pin 9 and the tilt servo to pin 10 on the Robot Shield's servo headers.
 
-The IMU is connected to the UNO Q QWIIC connector (no wiring needed); connect the pan servo to pin 9 and the tilt servo to pin 10 on the Robot Shield's servo headers.
-
 ![Wiring Diagram](assets/docs_assets/wiring_imu_servo.png)
 
 ## How to Use the Example

@@ -13,7 +13,7 @@ ANNOUNCEMENT_INTERVAL = 30
 
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")
-tts.set_volume(50)
+tts.set_volume(84)
 
 print("Dynamic TTS Weather Reporter")
 print("The temperature and humidity will be announced every 30 seconds.")

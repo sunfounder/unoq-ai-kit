@@ -69,7 +69,7 @@ judge_llm.with_memory(max_messages=0)
 
 tts = EdgeTTS()
 tts.set_voice(TTS_VOICE)
-tts.set_volume(50)
+tts.set_volume(84)
 
 camera = Camera(fps=20)
 

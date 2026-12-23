@@ -1,4 +1,4 @@
-name: 04 Photoresistor Night Light
+name: 04 Phototransistor Night Light
 description: Automatically lights up LEDs when it gets dark
 ports: []
 bricks: []

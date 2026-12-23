@@ -52,7 +52,7 @@ FACE_LOST_TIMEOUT = 2.5  # Seconds before returning to the center.
 # ── Greeting configuration ────────────────────────────────
 GREETING_TEXT = "Nice to meet you."
 GREETING_VOICE = "en-US-JennyNeural"
-GREETING_VOLUME = 50
+GREETING_VOLUME = 84
 
 # ── Tracking state ────────────────────────────────────────
 face_visible = False

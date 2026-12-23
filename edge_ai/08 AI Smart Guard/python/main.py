@@ -54,7 +54,7 @@ def speech_worker():
     try:
         tts = EdgeTTS()
         tts.set_voice("en-US-JennyNeural")
-        tts.set_volume(50)
+        tts.set_volume(84)
 
         print("🔊 TTS ready.")
 

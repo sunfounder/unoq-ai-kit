@@ -1,11 +1,11 @@
 /* 10 AI Context-Aware Room Assistant
- * PIR OUT -> D4, DHT11 DATA -> D5, RGB -> D6 (R), D7 (G), D8 (B)
+ * PIR OUT -> D4, DHT11 DATA -> D8, RGB -> D7 (R), D6 (G), D5 (B)
  */
 #include <Arduino_RouterBridge.h>
 #include <DHT.h>
 
-const int PIR_PIN = 4, DHT_PIN = 5;
-const int RGB_RED_PIN = 6, RGB_GREEN_PIN = 7, RGB_BLUE_PIN = 8;
+const int PIR_PIN = 4, DHT_PIN = 8;
+const int RGB_RED_PIN = 7, RGB_GREEN_PIN = 6, RGB_BLUE_PIN = 5;
 DHT dht(DHT_PIN, DHT11);
 float cachedTemperature = NAN, cachedHumidity = NAN;
 unsigned long lastDhtRead = 0;
