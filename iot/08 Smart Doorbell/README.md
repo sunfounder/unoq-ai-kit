@@ -9,7 +9,7 @@ Build a smart doorbell with a push button, passive buzzer, live camera preview, 
 ### Bricks Used
 
 - `web_ui` — Creates the web interface and provides real-time communication between the browser and the Python backend
-- `sunfounder_tts` — Plays the spoken visitor alert through the UNO Q speaker
+- `sunfounder:tts` — Plays the spoken visitor alert through the UNO Q speaker
 
 ## Hardware
 

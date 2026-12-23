@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `video_object_detection` — Runs the **face-detection** model (declared as `model: face-detection`) on every camera frame and reports each face it finds, with its bounding box
 - `web_ui` — Creates the web interface with the live camera feed and the face status
-- `sunfounder_tts` — Speaks the greeting through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
+- `sunfounder:tts` — Speaks the greeting through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
 
 ### Libraries Used
 
@@ -67,7 +67,7 @@ Connect the pan servo signal to **D9** and the tilt servo signal to **D10**, wit
 
 **Greeting once per visit**
 
-Saying hello on every frame would be unbearable, so a flag named `face_visible` remembers whether a face is already being followed. Only the moment the flag flips from *lost* to *found* queues the greeting through `sunfounder_tts`. Speech runs in its own worker thread with a queue, so a sentence that takes a second to synthesize never stalls face detection.
+Saying hello on every frame would be unbearable, so a flag named `face_visible` remembers whether a face is already being followed. Only the moment the flag flips from *lost* to *found* queues the greeting through `sunfounder:tts`. Speech runs in its own worker thread with a queue, so a sentence that takes a second to synthesize never stalls face detection.
 
 **From a box to a direction**
 

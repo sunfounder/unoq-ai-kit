@@ -8,7 +8,7 @@ The **Voice-Controlled RGB LED** example puts local speech recognition to work: 
 
 This example uses the following Bricks:
 
-- `sunfounder_stt` — Local speech-to-text engine (Whisper model)
+- `sunfounder:stt` — Local speech-to-text engine (Whisper model)
 
 ## Hardware
 

@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `video_object_detection` — Runs the general object-detection model on every camera frame; Python keeps only the three target classes and ignores everything else
 - `web_ui` — Creates the web interface with the live counters and the **RESET COUNTS** button
-- `sunfounder_tts` — Synthesizes the spoken object names and plays them through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
+- `sunfounder:tts` — Synthesizes the spoken object names and plays them through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
 
 ## Hardware
 
@@ -47,7 +47,7 @@ The camera and the speaker are both built into the AVIO Carrier, so no breadboar
 - Brick (`video_object_detection`) — runs the general model on every frame and reports every object it recognizes
 - Python (`main.py`) — filters the results down to the three target classes and decides what counts as a new appearance
 - Python (`speak()`) — puts the object's name into a speech queue instead of speaking directly in the callback
-- Worker thread — takes names off the queue and plays them through `sunfounder_tts` while detection keeps running
+- Worker thread — takes names off the queue and plays them through `sunfounder:tts` while detection keeps running
 - Browser — shows the live counters and the **RESET COUNTS** button
 
 **Counting events, not frames**

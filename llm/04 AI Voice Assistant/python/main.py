@@ -16,8 +16,8 @@ from arduino.app_utils import App
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_bricks.cloud_llm import CloudLLM
 
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 
 # ---------------------------------------------------------------------------
@@ -39,7 +39,7 @@ SYSTEM_PROMPT = (
 # Audio and AI services
 # ---------------------------------------------------------------------------
 
-# Both sunfounder_stt and sunfounder_tts save temporary audio files here.
+# Both sunfounder:stt and sunfounder:tts save temporary audio files here.
 os.makedirs("/app/audio_output", exist_ok=True)
 os.makedirs("./audio_output", exist_ok=True)
 

@@ -8,8 +8,8 @@ The **Voice-Controlled Pan-Tilt** example uses local speech recognition to contr
 
 This example uses the following Bricks:
 
-- `sunfounder_stt` — Local speech-to-text engine (Whisper model)
-- `sunfounder_tts` — Local text-to-speech engine (EdgeTTS)
+- `sunfounder:stt` — Local speech-to-text engine (Whisper model)
+- `sunfounder:tts` — Local text-to-speech engine (EdgeTTS)
 
 ### Libraries Used
 

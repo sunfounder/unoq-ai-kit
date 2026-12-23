@@ -12,8 +12,8 @@ This example uses the following Bricks:
 
 - `web_ui` — Serves the dashboard and keeps the browser, the sensors, and the light in step
 - `cloud_llm` — Turns your request and the live room readings into a scene with RGB values and a brightness
-- `sunfounder_stt` — Online speech recognition (OpenAI) for your request
-- `sunfounder_tts` — Explains the chosen scene on the carrier speaker
+- `sunfounder:stt` — Online speech recognition (OpenAI) for your request
+- `sunfounder:tts` — Explains the chosen scene on the carrier speaker
 
 ## Hardware
 
@@ -36,7 +36,7 @@ Connect the PIR output to **D4**, the DHT11 data pin to **D8** (VCC to **3.3V**,
 1. Download [`10 AI Context-Aware Room Assistant.zip`](https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/10.AI.Context-Aware.Room.Assistant.zip).
 2. Open **Arduino App Lab**.
 3. Select **Apps** → **Create New App** → **Import App** → **Import from Computer**, then choose the package you downloaded.
-4. In **Brick Configuration**, enter the API key for **Cloud LLM** and an OpenAI API key for **sunfounder_stt** — the same OpenAI key can go in both fields.
+4. In **Brick Configuration**, enter the API key for **Cloud LLM** and an OpenAI API key for **sunfounder:stt** — the same OpenAI key can go in both fields.
 5. Click **Run** and open the Web UI.
 6. Click **SPEAK**, then start talking — you have four seconds.
 

@@ -5,5 +5,6 @@ bricks:
 - arduino:video_object_detection:
     model: hand-gestures
 - arduino:web_ui: {}
-- sunfounder_tts: {}
+- sunfounder:tts:
+    version: 0.1.1
 icon: ✋

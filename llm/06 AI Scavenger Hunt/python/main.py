@@ -22,7 +22,7 @@ from arduino.app_bricks.web_ui import WebUI
 from arduino.app_peripherals.camera import Camera
 from arduino.app_utils import App, Bridge, Logger
 
-from sunfounder_tts import EdgeTTS
+from sunfounder.tts import EdgeTTS
 
 
 TTS_VOICE = "en-US-JennyNeural"

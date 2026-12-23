@@ -6,7 +6,7 @@ Hold the button to record. Release it to recognize the command locally.
 import time
 
 from arduino.app_utils import Bridge
-from sunfounder_stt import STT
+from sunfounder.stt import STT
 
 
 BUTTON_RPC = "button_read"

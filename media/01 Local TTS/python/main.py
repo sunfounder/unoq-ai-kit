@@ -1,7 +1,7 @@
 import time
 
 from arduino.app_utils import App
-from sunfounder_tts import EdgeTTS
+from sunfounder.tts import EdgeTTS
 
 tts = EdgeTTS()
 tts.set_voice("en-US-JennyNeural")

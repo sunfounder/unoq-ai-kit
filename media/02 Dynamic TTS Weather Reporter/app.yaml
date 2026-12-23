@@ -3,5 +3,6 @@ description: Read temperature and humidity from a DHT11 sensor and announce the 
 python:
   entry: python/main.py
 bricks:
-- sunfounder_tts: {}
+- sunfounder:tts:
+    version: 0.1.1
 icon: 🔊

@@ -7,8 +7,8 @@ from arduino.app_bricks.cloud_llm import CloudLLM
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_peripherals.camera import Camera
 from arduino.app_utils import App, Bridge, Logger
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 RECORD_SECONDS, SENSOR_TIMEOUT = 4, 1.5
 SYSTEM_PROMPT = (

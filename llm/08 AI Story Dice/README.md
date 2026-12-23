@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `web_ui` — Serves the page with the live camera preview, the identified objects, and the generated story
 - `cloud_llm` — Reads the captured image and returns the objects, a title, a three-sentence story, and its mood as JSON
-- `sunfounder_tts` — Narrates the finished story through the speaker
+- `sunfounder:tts` — Narrates the finished story through the speaker
 
 ## Hardware
 

@@ -9,7 +9,7 @@ Type a message in the Web UI and let the UNO Q speak it aloud through the speake
 ### Bricks Used
 
 - `web_ui` — Creates the web interface and provides real-time communication between the browser and the Python backend
-- `sunfounder_tts` — Converts the typed text to speech and plays it through the speaker
+- `sunfounder:tts` — Converts the typed text to speech and plays it through the speaker
 
 ## Hardware
 

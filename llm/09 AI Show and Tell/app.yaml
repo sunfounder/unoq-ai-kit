@@ -6,8 +6,10 @@ bricks:
       variables:
         API_KEY: ""
   - arduino:web_ui
-  - sunfounder_stt:
+  - sunfounder:stt:
+      version: 1.0.5
       variables:
         OPENAI_API_KEY: ""
-  - sunfounder_tts: {}
+  - sunfounder:tts:
+      version: 0.1.1
 icon: 🎤

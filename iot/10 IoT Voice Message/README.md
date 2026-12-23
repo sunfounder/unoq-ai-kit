@@ -9,8 +9,8 @@ Record a real voice message with the UNO Q microphone, watch the live audio leve
 ### Bricks Used
 
 - `web_ui` — Creates the web interface and provides real-time communication between the browser and the Python backend
-- `sunfounder_stt` — Microphone input (recording API only, no speech recognition in this lesson)
-- `sunfounder_tts` — Speaker output (plays the recorded WAV file, no text synthesis in this lesson)
+- `sunfounder:stt` — Microphone input (recording API only, no speech recognition in this lesson)
+- `sunfounder:tts` — Speaker output (plays the recorded WAV file, no text synthesis in this lesson)
 
 ## Hardware
 

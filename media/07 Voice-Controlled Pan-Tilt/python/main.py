@@ -9,8 +9,8 @@ from typing import Optional, Tuple
 
 from arduino.app_utils import Bridge
 
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 
 BUTTON_RPC = "button_read"

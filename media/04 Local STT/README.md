@@ -8,7 +8,7 @@ In the previous lesson, the UNO Q recorded your voice and played it back — but
 
 This example uses the following Bricks:
 
-- `sunfounder_stt` — Local speech-to-text engine (Whisper model)
+- `sunfounder:stt` — Local speech-to-text engine (Whisper model)
 
 ## Hardware
 

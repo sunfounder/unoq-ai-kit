@@ -7,8 +7,8 @@ D7: press once to play the latest recording, press again to stop playback.
 import time
 
 from arduino.app_utils import Bridge
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 RECORD_BUTTON_RPC = "record_button_read"
 PLAY_BUTTON_RPC = "play_button_read"

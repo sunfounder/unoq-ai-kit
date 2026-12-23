@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `web_ui` — Serves the game page and pushes the mission, score, and result to the browser
 - `cloud_llm` — Writes the mission text and judges the camera image (OpenAI GPT-4o mini)
-- `sunfounder_tts` — Reads each mission and the referee's message aloud through the speaker
+- `sunfounder:tts` — Reads each mission and the referee's message aloud through the speaker
 
 ## Hardware
 

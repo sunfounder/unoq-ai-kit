@@ -4,5 +4,6 @@ ports: []
 bricks:
 - arduino:video_object_detection: {}
 - arduino:web_ui: {}
-- sunfounder_tts: {}
+- sunfounder:tts:
+    version: 0.1.1
 icon: 🔢

@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `video_object_detection` — Runs the **hand-gesture** model (declared as `model: hand-gestures`) on every camera frame and reports which of four hand shapes it sees
 - `web_ui` — Creates the web interface with the live camera feed, the current gesture, and the next-gesture prompt
-- `sunfounder_tts` — Speaks a short confirmation for every accepted gesture (EdgeTTS needs an Internet connection, but no API key)
+- `sunfounder:tts` — Speaks a short confirmation for every accepted gesture (EdgeTTS needs an Internet connection, but no API key)
 
 ### Libraries Used
 

@@ -3,7 +3,7 @@
 #
 from arduino.app_utils import App
 from arduino.app_bricks.web_ui import WebUI
-from sunfounder_tts import EdgeTTS
+from sunfounder.tts import EdgeTTS
 
 # Initialize Text-to-Speech.
 # gain=1.0 keeps the original playback level.

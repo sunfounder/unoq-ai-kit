@@ -11,8 +11,8 @@ A complete smart room that watches over itself: the sketch reads the temperature
 This example uses the following Bricks:
 
 - `web_ui` — Serves the control panel and pushes the room state, the camera frame, and the voice status to the browser
-- `sunfounder_stt` — Local speech-to-text (Whisper model) for the voice commands
-- `sunfounder_tts` — Speaks the confirmations and the status report through the speaker
+- `sunfounder:stt` — Local speech-to-text (Whisper model) for the voice commands
+- `sunfounder:tts` — Speaks the confirmations and the status report through the speaker
 
 ### Libraries Used
 
@@ -69,7 +69,7 @@ Each RGB channel goes through its own 220Ω resistor, and the phototransistor ne
 - Sketch (`sketch.ino`) — reads the DHT11, the phototransistor and the PIR sensor, drives the fan on D2/D3, the RGB LED on D7/D6/D5 and the pan-tilt servos, then reports with `Bridge.notify("environment_update", ...)`
 - Python (`main.py`) — mirrors that state in the browser with `ui.send_message("room_state", data)`, streams the camera frame, and reacts to the panel through `ui.on_message(...)` handlers such as `toggle_fan`, `set_fan_mode`, `set_rgb_color` and `pan_tilt_move`
 - Bridge — Python commands the hardware with `Bridge.call("set_fan_enabled", ...)`, `Bridge.call("set_rgb_color", r, g, b)`, `Bridge.call("set_system_running", ...)`, the `pan_left` / `pan_right` / `tilt_up` / `tilt_down` / `center` presets, and the `pan_step` / `tilt_step` nudges used by the arrow pad
-- Voice — `sunfounder_stt` recognizes the sentence, Python matches a keyword, and `sunfounder_tts` speaks the reply
+- Voice — `sunfounder:stt` recognizes the sentence, Python matches a keyword, and `sunfounder:tts` speaks the reply
 
 **The smart room systems**
 
