@@ -6,8 +6,8 @@ import time
 
 from arduino.app_utils import App
 from arduino.app_bricks.web_ui import WebUI
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 ui = WebUI()
 
@@ -127,7 +127,7 @@ ui.on_message("pause_recording", pause_recording)
 threading.Thread(target=level_worker, daemon=True).start()
 
 print("=== IoT Voice Message ===", flush=True)
-print("Microphone: sunfounder_stt recording API", flush=True)
-print("Speaker: sunfounder_tts audio playback API", flush=True)
+print("Microphone: sunfounder:stt recording API", flush=True)
+print("Speaker: sunfounder:tts audio playback API", flush=True)
 
 App.run()

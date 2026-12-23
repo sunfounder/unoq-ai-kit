@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `cloud_llm` — Sends the prompt to a cloud LLM (OpenAI, Anthropic, or Google) and returns the reply
 - `web_ui` — Creates the web interface with the camera preview and the answer panel
-- `sunfounder_tts` — Reads the answer out loud through the AVIO Carrier's speaker
+- `sunfounder:tts` — Reads the answer out loud through the AVIO Carrier's speaker
 
 ## Hardware
 

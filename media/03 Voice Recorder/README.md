@@ -8,8 +8,8 @@ The **Voice Recorder** example turns the UNO Q into a dictaphone: press one butt
 
 This example uses the following Bricks:
 
-- `sunfounder_stt` — Microphone recording (recording API only, no speech recognition in this lesson)
-- `sunfounder_tts` — Speaker playback (plays the saved audio file, no text synthesis in this lesson)
+- `sunfounder:stt` — Microphone recording (recording API only, no speech recognition in this lesson)
+- `sunfounder:tts` — Speaker playback (plays the saved audio file, no text synthesis in this lesson)
 
 ## Hardware
 

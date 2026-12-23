@@ -13,7 +13,7 @@ import time
 
 from arduino.app_utils import App
 
-from sunfounder_stt import STT
+from sunfounder.stt import STT
 
 
 # Recording duration for each listening cycle, in seconds.

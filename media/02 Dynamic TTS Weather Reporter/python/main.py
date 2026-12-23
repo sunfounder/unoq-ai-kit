@@ -4,7 +4,7 @@ import time
 
 from arduino.app_utils import Bridge
 
-from sunfounder_tts import EdgeTTS
+from sunfounder.tts import EdgeTTS
 
 
 WEATHER_RPC = "read_weather"

@@ -3,5 +3,6 @@ description: Automatically records speech and prints local STT results
 python:
   entry: python/main.py
 bricks:
-- sunfounder_stt: {}
+- sunfounder:stt:
+    version: 1.0.5
 icon: 🎤

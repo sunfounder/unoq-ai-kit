@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `video_object_detection` — Runs the general object-detection model on every camera frame; Python subscribes only to the **person** class
 - `web_ui` — Creates the web interface with the live camera feed and the guard status panel
-- `sunfounder_tts` — Speaks the intruder alert and the all-clear message through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
+- `sunfounder:tts` — Speaks the intruder alert and the all-clear message through the AVIO Carrier's speaker (EdgeTTS needs an Internet connection, but no API key)
 
 ### Libraries Used
 

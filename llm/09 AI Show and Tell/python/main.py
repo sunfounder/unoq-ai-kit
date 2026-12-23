@@ -21,8 +21,8 @@ from arduino.app_bricks.web_ui import WebUI
 from arduino.app_peripherals.camera import Camera
 from arduino.app_utils import App, Logger
 
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 STT_LANGUAGE = "en"
 TTS_VOICE = "en-US-JennyNeural"

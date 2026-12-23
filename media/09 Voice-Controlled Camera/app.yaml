@@ -3,6 +3,8 @@ description: Control the pan-tilt and capture photos using voice commands
 python:
   entry: python/main.py
 bricks:
-- sunfounder_stt: {}
-- sunfounder_tts: {}
+- sunfounder:stt:
+    version: 1.0.5
+- sunfounder:tts:
+    version: 0.1.1
 icon: 📷

@@ -21,7 +21,7 @@ from arduino.app_utils import App, Bridge
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_bricks.video_objectdetection import VideoObjectDetection
 from arduino.app_peripherals.camera import Camera
-from sunfounder_tts import EdgeTTS
+from sunfounder.tts import EdgeTTS
 
 # ---- Web UI ----
 ui = WebUI()

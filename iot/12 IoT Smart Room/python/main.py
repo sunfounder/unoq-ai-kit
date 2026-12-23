@@ -10,8 +10,8 @@ import cv2
 from arduino.app_utils import App, Bridge
 from arduino.app_bricks.web_ui import WebUI
 from arduino.app_peripherals.camera import Camera
-from sunfounder_stt import STT
-from sunfounder_tts import EdgeTTS
+from sunfounder.stt import STT
+from sunfounder.tts import EdgeTTS
 
 ui = WebUI()
 

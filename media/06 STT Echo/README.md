@@ -8,8 +8,8 @@ The **STT Echo** example closes the speech loop: hold the button, say a sentence
 
 This example uses the following Bricks:
 
-- `sunfounder_stt` — Local speech-to-text engine (Whisper model)
-- `sunfounder_tts` — Local text-to-speech engine (EdgeTTS)
+- `sunfounder:stt` — Local speech-to-text engine (Whisper model)
+- `sunfounder:tts` — Local text-to-speech engine (EdgeTTS)
 
 ## Hardware
 

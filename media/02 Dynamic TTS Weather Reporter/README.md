@@ -8,7 +8,7 @@ The **Dynamic TTS Weather Reporter** reads temperature and humidity from a DHT11
 
 This example uses the following Bricks:
 
-- `sunfounder_tts` — Local text-to-speech engine (EdgeTTS)
+- `sunfounder:tts` — Local text-to-speech engine (EdgeTTS)
 
 ### Libraries Used
 

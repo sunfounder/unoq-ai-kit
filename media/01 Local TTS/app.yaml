@@ -2,4 +2,5 @@ name: 01 Local TTS
 python:
   entry: python/main.py
 bricks:
-- sunfounder_tts: {}
+- sunfounder:tts:
+    version: 0.1.1

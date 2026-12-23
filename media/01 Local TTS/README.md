@@ -8,7 +8,7 @@ The **Local TTS** example makes the UNO Q speak aloud — "Hello! Welcome to Ard
 
 This example uses the following Bricks:
 
-- `sunfounder_tts` — Local text-to-speech engine (EdgeTTS)
+- `sunfounder:tts` — Local text-to-speech engine (EdgeTTS)
 
 ## Hardware
 

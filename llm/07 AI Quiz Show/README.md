@@ -12,7 +12,7 @@ This example uses the following Bricks:
 
 - `web_ui` — Serves the quiz page with the question, the A/B/C buttons, and the scoreboard
 - `cloud_llm` — Creates the question, its three choices, the correct letter, and a short explanation
-- `sunfounder_tts` — Reads the question and the feedback aloud through the speaker
+- `sunfounder:tts` — Reads the question and the feedback aloud through the speaker
 
 ## Hardware
 

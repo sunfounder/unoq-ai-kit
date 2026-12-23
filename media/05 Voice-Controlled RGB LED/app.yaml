@@ -3,5 +3,6 @@ description: Speak a color command to control an RGB LED with local speech recog
 python:
   entry: python/main.py
 bricks:
-- sunfounder_stt: {}
+- sunfounder:stt:
+    version: 1.0.5
 icon: 🌈

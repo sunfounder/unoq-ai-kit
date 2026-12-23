@@ -12,8 +12,8 @@ This example uses the following `ricks:
 
 - `cloud_llm` — Sends the spoken question and the captured image to a vision-capable cloud model
 - `web_ui` — Serves the Web UI and carries the hold-to-speak events between the browser and Python
-- `sunfounder_stt` — Online speech recognition (OpenAI) that turns the recording into text
-- `sunfounder_tts` — Reads the answer aloud through the carrier speaker
+- `sunfounder:stt` — Online speech recognition (OpenAI) that turns the recording into text
+- `sunfounder:tts` — Reads the answer aloud through the carrier speaker
 
 ## Hardware
 
@@ -30,7 +30,7 @@ The camera, microphone, and speaker are built into the AVIO Carrier, so there is
 1. Download [`09 AI Show and Tell.zip`](https://github.com/sunfounder/unoq-ai-kit/releases/latest/download/09.AI.Show.and.Tell.zip).
 2. Open **Arduino App Lab**.
 3. Select **Apps** → **Create New App** → **Import App** → **Import from Computer**, then choose the package you downloaded.
-4. In **`rick Configuration**, enter the API key for **Cloud LLM** and an OpenAI API key for **sunfounder_stt** — the same OpenAI key can go in both fields.
+4. In **`rick Configuration**, enter the API key for **Cloud LLM** and an OpenAI API key for **sunfounder:stt** — the same OpenAI key can go in both fields.
 5. Make sure the UNO Q has internet access, then click **Run** and open the Web UI.
 6. Hold the blue button while you speak, then release it to send the question.
 
