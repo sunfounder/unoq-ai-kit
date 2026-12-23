@@ -20,6 +20,8 @@ Let's give your UNO Q ears, a voice, and eyes.
 
    The first time you run a TTS example on this UNO Q, App Lab needs to download and prepare the TTS runtime and audio dependencies. This may take half an hour or more, depending on your network connection. Keep the UNO Q connected to the Internet and wait for the setup to complete. This setup only happens once — after it finishes, every TTS example starts much faster.
 
+   The TTS brick uses **EdgeTTS**, which synthesizes speech through an online service and therefore needs an Internet connection each time it runs; if that service is unavailable, the brick falls back to the offline **espeak** engine. Speech recognition (STT) in this module, by contrast, runs locally on the UNO Q with the bundled Whisper model. The media projects do not require an AI account or API key.
+
 .. toctree::
    :maxdepth: 1
 

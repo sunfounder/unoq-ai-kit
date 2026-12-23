@@ -28,6 +28,10 @@ By the end of this module, you will be able to:
 
 Let's give your UNO Q vision.
 
+.. note::
+
+   The pre-trained vision models used in the first projects run directly on the UNO Q and do not require a cloud AI account. The **Train Your Own AI Model** project uses Edge Impulse's cloud service for training, so it requires an Arduino account, an Internet connection, and the free Edge Impulse plan described in that lesson. This module is intended for users aged 15 and above. See :ref:`AI account and network requirements <ai_service_requirements>` in the FAQ.
+
 .. toctree::
    :maxdepth: 1
 

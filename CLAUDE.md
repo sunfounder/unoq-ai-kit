@@ -10,7 +10,7 @@ state the repository and branch you are about to touch, then act.
 
 ## Project Overview
 
-This is the documentation and course repository for the **SunFounder AI Starter Kit with Arduino Uno Q** (UNO Q AIoT Learning Kit). The kit targets beginners aged 10+, students, educators, and makers. Through hardware experiments, IoT applications, and AI technology practices, learners progress from basic hardware control to IoT systems to AI-powered devices.
+This is the documentation and course repository for the **SunFounder AI Starter Kit with Arduino Uno Q** (UNO Q AIoT Learning Kit). The kit targets beginners aged 15+, students, educators, makers, and developers. It is a development and educational kit intended for users aged 15 and above. Through hardware experiments, IoT applications, and AI technology practices, learners progress from basic hardware control to IoT systems to AI-powered devices. AI features are project-based and not preconfigured; the documentation must state that users need their own third-party accounts, API keys or tokens, Internet access, and applicable software.
 
 - **GitHub**: sunfounder/unoq-ai-kit
 - **Docs engine**: Sphinx (RST format, sphinx_rtd_theme)
@@ -1019,7 +1019,7 @@ example starts much faster.
 | Brick | Description |
 |-------|-------------|
 | `sunfounder_stt` | Local speech-to-text (Whisper model) |
-| `sunfounder_tts` | Local text-to-speech (EdgeTTS) |
+| `sunfounder_tts` | Text-to-speech via EdgeTTS (online service, with offline espeak fallback) |
 
 **Library reference for Media module:**
 

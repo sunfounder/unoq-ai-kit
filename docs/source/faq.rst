@@ -64,8 +64,14 @@ Which lessons need an Internet connection?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Lessons that speak, that ask a cloud AI model a question, or that use Arduino
-Cloud or Blynk need the Internet. The rest — vision, sensors, motors, the LED
-matrix, local speech recognition — run entirely on the board.
+Cloud, Blynk, Edge Impulse, or Telegram need the Internet. The rest — vision,
+sensors, motors, the LED matrix, local speech recognition — run entirely on the
+board.
+
+AI features are not preconfigured or enabled out of the box. Many AI projects
+also need your own account and API key with a third-party provider. See
+:ref:`AI account and network requirements <ai_service_requirements>` for the
+details.
 
 
 App Lab basics
@@ -450,11 +456,63 @@ re-pin it with ``"edge-tts>=7.3.1"`` and rebuild the brick image.
 API keys and cloud services
 ---------------------------
 
+.. _ai_service_requirements:
+
+Which AI features need an account, an API key, or an Internet connection?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+AI features are not preconfigured or enabled out of the box. The kit does not
+include accounts, API keys, subscriptions, or provider credit. The table below
+summarises what each group of projects needs:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 28 40
+
+   * - Project group
+     - Runs on
+     - What you must provide
+   * - Edge AI vision projects 01–08
+     - UNO Q (pre-trained models)
+     - Arduino App Lab; no cloud AI account. The pre-trained models run on the
+       UNO Q.
+   * - Train Your Own AI Model
+     - Edge Impulse cloud training; the trained model runs on the UNO Q
+     - Your own Arduino account and an Internet connection; the free plan is
+       sufficient for the lesson.
+   * - Local speech-to-text (STT)
+     - UNO Q (bundled Whisper model)
+     - No cloud account or API key; the lesson ZIP bundles the model and the
+       audio stays on the board.
+   * - Text-to-speech (TTS, EdgeTTS)
+     - Online service, with offline espeak fallback
+     - An Internet connection; no account or API key. The first run downloads
+       the TTS runtime.
+   * - Cloud LLM and cloud voice projects (Module E)
+     - Third-party cloud service
+     - Your own account and API key for OpenAI, Anthropic, or Google; an Internet
+       connection; provider usage fees may apply.
+   * - Arduino Cloud, Telegram, and other cloud IoT projects
+     - Third-party cloud service
+     - Your own account, device connection, or bot token, and an Internet
+       connection.
+   * - App Lab Agent Mode (optional)
+     - Your own AI agent subscription or API key
+     - A Claude Pro/Max subscription or Anthropic API key (other agents become
+       available as Arduino enables them). Usage is billed to your own account.
+
+Text, voice, or camera images may be sent to third-party cloud services. Review
+each provider's terms of use, age requirements, privacy policy, and usage
+restrictions. AI-generated responses may vary and may be inaccurate or
+inappropriate, so evaluate them before use. This kit is intended for users aged
+15 and above.
+
 Where do I enter an API key, and how do I change it?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Lessons that use a cloud AI model ask for the key the first time you click
-**Run**. App Lab stores it, so you only enter it again if it changes. For
+The kit does not include an API key or a provider account. Lessons that use a
+cloud AI model ask for your own key the first time you click **Run**. App Lab
+stores it on the board, so you only enter it again if it changes. For
 Arduino Cloud, connect the board in App Lab under **Settings** → **Arduino
 Cloud** → **Connect device** — there is no Device ID or Secret Key to copy.
 Other platforms such as Blynk may still give you a **Device ID** and a

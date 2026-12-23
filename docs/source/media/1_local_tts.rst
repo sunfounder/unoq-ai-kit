@@ -7,6 +7,8 @@
 
 In Module A, your output devices were LEDs, buzzers, and servos — they communicated through light, sound, and motion. Now you'll use the AVIO Carrier's built-in **speaker** — it can speak real sentences. This project is simple: make the speaker say one sentence.
 
+The ``EdgeTTS`` engine synthesizes speech through an online service, so this lesson needs an Internet connection. If that service is unavailable, the brick falls back to the offline ``espeak`` engine. No AI account or API key is required.
+
 In this lesson, you will learn to:
 
 * Use the ``EdgeTTS`` engine to convert text into speech
@@ -57,7 +59,7 @@ This project uses the following App Lab Brick:
    tts.set_volume(84)      → set the speaker volume
    tts.say(text)           → convert text to speech and play
 
-* ``EdgeTTS`` is a text-to-speech engine that runs locally — it downloads voice models on first use but does not need the internet to play.
+* ``EdgeTTS`` is a text-to-speech engine that calls a free online service — the UNO Q needs an Internet connection to synthesize speech. If the online service fails, the brick automatically falls back to the offline ``espeak`` engine.
 * ``set_voice("en-US-JennyNeural")`` chooses an American English female voice. You can change this to ``en-US-GuyNeural`` (male) or other voices.
 * ``set_volume(84)`` sets the speaker volume from 0 to 100. The default is 50 — a comfortable range is 30 to 100.
 * ``App.run(user_loop=loop)`` keeps the Python app alive after the speech finishes.

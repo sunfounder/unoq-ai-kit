@@ -9,6 +9,12 @@ In this module, you'll connect your UNO Q to **large language models** (LLMs) li
 
 Using the **CloudLLM** brick in App Lab, your Python code can send user messages to an LLM, receive intelligent responses, and translate those responses into hardware commands via Bridge. This is the essence of AIoT: the bridge between human language and physical devices.
 
+.. note::
+
+   **AI features in this module are not preconfigured or enabled out of the box.** Every project uses the ``cloud_llm`` brick, and some also use cloud speech services, so you need your own account with a supported provider (OpenAI, Anthropic, or Google), an API key created in that account, and an Internet connection on the UNO Q. The kit does not include an API key, account, or provider credit; any usage fees are billed by the provider to your own account. The first time you run a project, App Lab asks for the key and stores it on the board. Text, voice, and camera images may be sent to the provider, and AI responses may be inaccurate. Review the provider's terms of use, age requirements, and privacy policy before use.
+
+   This module is intended for users aged 15 and above. See :ref:`AI account and network requirements <ai_service_requirements>` in the FAQ for the project-by-project summary.
+
 This module covers:
 
 * **LLM Integration**: Connect your UNO Q to GPT-4o-mini via the CloudLLM brick

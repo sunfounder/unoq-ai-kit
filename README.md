@@ -13,7 +13,9 @@ Quick Links:
 <a id="about_this_kit"></a>
 ## About this kit:
 
-The SunFounder AI Starter Kit for Arduino Uno Q is an all-in-one learning platform for AI, programming, and interactive electronics. It combines modular hardware, a ready-to-use software environment App Lab, and step-by-step lessons to help users build hands-on projects with computer vision, voice interaction, and multi-LLM AI technologies.
+The SunFounder AI Starter Kit for Arduino UNO Q is a programmable AI, robotics, and electronics development kit for makers, developers, engineers, educators, and learners aged 15 and above. It combines modular hardware, the Arduino App Lab development environment, and step-by-step lessons to help users build hands-on projects with computer vision, voice interaction, and multi-LLM AI technologies.
+
+**This is an educational and development kit.** AI features are project-based and are not preconfigured or enabled out of the box.
 
 **Main Content**
 
@@ -21,11 +23,15 @@ Features the Robot Shield, AVIO Carrier, camera, pan-tilt module, sensors, and e
 
 **Target Users**
 
-Aged 10+ students, educators, makers, and engineers.
+Aged 15+ makers, developers, engineers, educators, and learners. This kit is not intended for children under 15 years of age.
 
 **Application**
 
 Object recognition, face recognition, gesture recognition, voice interaction and control, pan-tilt tracking systems, multi-LLM interactive applications, and smart home systems.
+
+**AI Services and Accounts**
+
+Depending on the project, users must create their own account with a third-party provider (for example OpenAI, Anthropic, or Google for cloud LLM and speech services, Edge Impulse for model training, Arduino Cloud for cloud dashboards, or Telegram for bot projects), obtain and configure an API key or access token, install the required software, and connect the board to the Internet. API keys, subscriptions, and provider accounts are not included with the kit, and any provider usage fees are billed to the user's own account. Some AI models run on the board; other projects send text, voice, or camera images to third-party cloud services. AI-generated responses may vary and may be inaccurate, so users should evaluate them before use.
 
 <a id="update"></a>
 ## Update:
@@ -38,7 +44,7 @@ Object recognition, face recognition, gesture recognition, voice interaction and
 
 <a id="about_sunfounder"></a>
 ## About SunFounder
-SunFounder is a company focused on STEAM education with products like open source robots, development boards, STEAM kit, modules, tools and other smart devices distributed globally. In SunFounder, we strive to help elementary and middle school students as well as hobbyists, through STEAM education, strengthen their hands-on practices and problem-solving abilities. In this way, we hope to disseminate knowledge and provide skill training in a full-of-joy way, thus fostering your interest in programming and making, and exposing you to a fascinating world of science and engineering. To embrace the future of artificial intelligence, it is urgent and meaningful to learn abundant STEAM knowledge.
+SunFounder is a company focused on STEAM education with products like open source robots, development boards, STEAM kit, modules, tools and other smart devices distributed globally. In SunFounder, we strive to help learners and hobbyists, through STEAM education, strengthen their hands-on practices and problem-solving abilities. In this way, we hope to disseminate knowledge and provide skill training in a full-of-joy way, thus fostering your interest in programming and making, and exposing you to a fascinating world of science and engineering. To embrace the future of artificial intelligence, it is urgent and meaningful to learn abundant STEAM knowledge.
 
 <a id="license"></a>
 ## License

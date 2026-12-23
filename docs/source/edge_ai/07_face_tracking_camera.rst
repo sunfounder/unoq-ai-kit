@@ -194,7 +194,7 @@ Try each of these with the app running and observe what the pan-tilt does:
 5. Summary
 ----------
 
-You just built a camera that sees you, speaks to you, and follows you around — a tiny robot companion!
+You just built a camera-based face-tracking system that detects a face, speaks, and follows it with two servos.
 
 * How to track a face with two servos, moving the pan and tilt independently
 * Why a dead zone keeps servo tracking smooth and jitter-free
